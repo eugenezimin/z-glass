@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Obsidian variables, mapped from the palette.
+
+   The selector body:is(.theme-light, .theme-dark) outranks Obsidian's own
+   .theme-light, .theme-dark and .mod-macos blocks, so these values hold on
+   every platform.
+   ========================================================================== */
+
+body:is(.theme-light, .theme-dark) {
+  /* Accent */
+  --color-accent: var(--zg-accent);
+  --color-accent-1: var(--zg-accent);
+  --color-accent-2: var(--zg-accent-hover);
+  --interactive-accent: var(--zg-accent);
+  --interactive-accent-hover: var(--zg-accent-hover);
+  --text-accent: var(--zg-accent-text);
+  --text-accent-hover: color-mix(in srgb, var(--zg-accent-text) 80%, var(--zg-text));
+  --text-on-accent: #ffffff;
+  --text-selection: color-mix(in srgb, var(--zg-accent) 26%, transparent);
+  --background-modifier-active-hover: var(--zg-accent-soft);
+  --background-modifier-border-focus: var(--zg-focus-ring);
+
+  /* System colors */
+  --color-red: var(--zg-red);
+  --color-orange: var(--zg-orange);
+  --color-yellow: var(--zg-yellow);
+  --color-green: var(--zg-green);
+  --color-cyan: var(--zg-cyan);
+  --color-blue: var(--zg-blue);
+  --color-purple: var(--zg-purple);
+  --color-pink: var(--zg-pink);
+
+  /* Backgrounds */
+  --background-primary: var(--zg-bg-content);
+  --background-primary-alt: var(--zg-bg-content-alt);
+  --background-secondary: var(--zg-bg-sidebar);
+  --background-secondary-alt: var(--zg-bg-sidebar-alt);
+  --background-modifier-hover: var(--zg-fill);
+  --background-modifier-border: var(--zg-separator);
+  --background-modifier-border-hover: var(--zg-separator-strong);
+  --background-modifier-form-field: var(--zg-control-bg);
+  --background-modifier-form-field-hover: var(--zg-control-bg);
+  --background-modifier-error: var(--zg-red);
+  --background-modifier-success: var(--zg-green);
+  --background-modifier-message: color-mix(in srgb, var(--zg-glass-base) 92%, transparent);
+
+  /* Text */
+  --text-normal: var(--zg-text);
+  --text-muted: var(--zg-text-secondary);
+  --text-faint: var(--zg-text-tertiary);
+  --text-error: var(--zg-red);
+  --text-warning: var(--zg-orange);
+  --text-success: var(--zg-green);
+  --text-highlight-bg: var(--zg-highlight);
+
+  /* Interactive surfaces */
+  --interactive-normal: var(--zg-control-bg);
+  --interactive-hover: color-mix(in srgb, var(--zg-control-bg) 92%, var(--zg-text));
+  --input-shadow: var(--zg-control-shadow);
+  --input-shadow-hover: var(--zg-control-shadow);
+
+  /* Dividers */
+  --divider-color: var(--zg-separator);
+  --divider-color-hover: var(--zg-accent);
+  --hr-color: var(--zg-separator-strong);
+  --hr-thickness: 1px;
+
+  /* Shape: every radius scales with the window corner radius */
+  --radius-s: calc(var(--zg-radius-window) * .3);
+  --radius-m: calc(var(--zg-radius-window) * .5);
+  --radius-l: calc(var(--zg-radius-window) * .7);
+  --radius-xl: var(--zg-radius-window);
+  --clickable-icon-radius: calc(var(--zg-radius-window) * .35);
+  --input-radius: calc(var(--zg-radius-window) * .4);
+  --input-height: var(--zg-control-height);
+  --button-radius: calc(var(--zg-control-height) / 2);
+  --search-input-radius: calc(var(--zg-control-height) / 2);
+  --modal-radius: var(--zg-radius-window);
+  --header-height: var(--zg-header-height);
+
+  /* Fonts */
+  --font-interface-theme: var(--zg-font-ui);
+  --font-text-theme: var(--zg-font-text);
+  --font-monospace-theme: var(--zg-font-mono);
+  --font-ui-small: var(--zg-ui-size);
+  --font-ui-smaller: calc(var(--zg-ui-size) - 2px);
+  --font-ui-medium: calc(var(--zg-ui-size) + 1px);
+  --line-height-normal: var(--zg-line-height);
+  --file-line-width: var(--zg-line-width);
+  --p-spacing: var(--zg-p-spacing);
+
+  /* Sidebars and navigation */
+  --ribbon-background: var(--zg-bg-sidebar);
+  --ribbon-background-collapsed: var(--zg-bg-content);
+  --tab-container-background: var(--zg-bg-content);
+  --sidebar-tab-container-background: var(--zg-bg-sidebar);
+  --titlebar-background: var(--zg-bg-sidebar);
+  --titlebar-background-focused: var(--zg-bg-sidebar);
+  --nav-item-size: var(--zg-ui-size);
+  --nav-item-radius: calc(var(--zg-radius-window) * .4);
+  --nav-item-color: var(--zg-text);
+  --nav-item-color-hover: var(--zg-text);
+  --nav-item-color-active: var(--zg-text);
+  --nav-item-color-selected: var(--zg-text);
+  --nav-item-background-hover: var(--zg-fill);
+  --nav-item-background-active: var(--zg-accent-soft);
+  --nav-item-background-selected: var(--zg-accent-soft);
+  --nav-item-weight-active: 600;
+  --nav-collapse-icon-color: var(--zg-text-tertiary);
+  --nav-collapse-icon-color-collapsed: var(--zg-text-tertiary);
+  --nav-heading-color: var(--zg-text-secondary);
+  --nav-indentation-guide-color: var(--zg-separator);
+  --collapse-icon-color: var(--zg-text-tertiary);
+  --collapse-icon-color-collapsed: var(--zg-text-tertiary);
+  --icon-color: var(--zg-text-secondary);
+  --icon-color-hover: var(--zg-text);
+  --icon-color-active: var(--zg-accent);
+  --icon-color-focused: var(--zg-text);
+  --icon-opacity: 1;
+
+  /* Tabs */
+  --tab-text-color: var(--zg-text-secondary);
+  --tab-text-color-active: var(--zg-text);
+  --tab-text-color-focused: var(--zg-text-secondary);
+  --tab-text-color-focused-active: var(--zg-text);
+  --tab-text-color-focused-active-current: var(--zg-text);
+  --tab-text-color-focused-highlighted: var(--zg-accent);
+  --tab-divider-color: transparent;
+
+  /* View header */
+  --file-header-background: var(--zg-bg-content);
+  --file-header-background-focused: var(--zg-bg-content);
+  --file-header-border: 0 solid transparent;
+  --file-header-font-weight: 600;
+
+  /* Status bar */
+  --status-bar-text-color: var(--zg-text-secondary);
+  --status-bar-font-size: calc(var(--zg-ui-size) - 1.5px);
+
+  /* Overlays */
+  --menu-radius: calc(var(--zg-radius-window) * .6);
+  --menu-padding: 5px;
+  --menu-border-width: 0px;
+  --menu-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --menu-backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  --menu-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
+  --modal-background: var(--zg-bg-content);
+  --modal-border-width: 0px;
+  --modal-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .28);
+  --prompt-border-width: 0px;
+  --tooltip-background: color-mix(in srgb, var(--zg-glass-base) 94%, transparent);
+  --tooltip-color: var(--zg-text);
+  --tooltip-radius: calc(var(--zg-radius-window) * .4);
+  --tooltip-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .14);
+  --notice-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --notice-color: var(--zg-text);
+  --notice-radius: calc(var(--zg-radius-window) * .8);
+  --notice-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
+
+  /* Settings window, grouped like System Settings */
+  --setting-items-background: var(--zg-fill);
+  --setting-items-radius: calc(var(--zg-radius-window) * .6);
+  --setting-items-divider-color: var(--zg-separator);
+
+  /* Controls */
+  --toggle-thumb-color: #ffffff;
+  --slider-track-background: var(--zg-fill-strong);
+  --slider-thumb-border-width: 0;
+  --slider-thumb-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .2);
+  --checkbox-radius: calc(var(--zg-radius-window) * .22);
+  --checkbox-border-color: var(--zg-text-tertiary);
+  --checkbox-border-color-hover: var(--zg-text-secondary);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--zg-text) 22%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--zg-text) 38%, transparent);
+  --scrollbar-radius: 999px;
+
+  /* Content */
+  --h1-size: var(--zg-h1-size);
+  --h2-size: var(--zg-h2-size);
+  --h3-size: var(--zg-h3-size);
+  --h4-size: var(--zg-h4-size);
+  --h5-size: var(--zg-h5-size);
+  --h6-size: var(--zg-h6-size);
+  --h1-weight: var(--zg-h1-weight);
+  --h2-weight: var(--zg-h2-weight);
+  --h3-weight: var(--zg-h3-weight);
+  --h4-weight: var(--zg-h4-weight);
+  --h5-weight: var(--zg-h5-weight);
+  --h6-weight: var(--zg-h6-weight);
+  --h1-color: var(--zg-h1-color, currentColor);
+  --h2-color: var(--zg-h2-color, currentColor);
+  --h3-color: var(--zg-h3-color, currentColor);
+  --h4-color: var(--zg-h4-color, currentColor);
+  --h5-color: var(--zg-h5-color, currentColor);
+  --h6-color: var(--zg-h6-color, currentColor);
+  --h1-font: var(--zg-heading-font);
+  --h2-font: var(--zg-heading-font);
+  --h3-font: var(--zg-heading-font);
+  --h4-font: var(--zg-heading-font);
+  --h5-font: var(--zg-heading-font);
+  --h6-font: var(--zg-heading-font);
+  --h1-letter-spacing: -.022em;
+  --h2-letter-spacing: -.018em;
+  --h3-letter-spacing: -.012em;
+  --h4-letter-spacing: -.008em;
+  --heading-formatting: var(--zg-text-tertiary);
+  --inline-title-margin-bottom: .6em;
+
+  --bold-color: var(--zg-bold-color, currentColor);
+  --italic-color: var(--zg-italic-color, currentColor);
+  --link-color: var(--zg-accent-text);
+  --link-color-hover: var(--zg-accent-text);
+  --link-external-color: var(--zg-accent-text);
+  --link-external-color-hover: var(--zg-accent-text);
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-unresolved-opacity: .65;
+  --link-unresolved-decoration-style: dashed;
+
+  --list-marker-color: var(--zg-text-tertiary);
+  --list-marker-color-hover: var(--zg-text-secondary);
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--zg-separator-strong);
+  --blockquote-color: var(--zg-text-secondary);
+
+  --tag-color: var(--zg-accent-text);
+  --tag-color-hover: var(--zg-accent-text);
+  --tag-background: color-mix(in srgb, var(--zg-accent) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--zg-accent) 20%, transparent);
+  --tag-size: .82em;
+  --tag-weight: 500;
+  --tag-padding-y: .18em;
+
+  --code-background: var(--zg-syn-bg);
+  --code-normal: var(--zg-syn-plain);
+  --code-radius: calc(var(--zg-radius-window) * var(--zg-code-radius-scale));
+  --code-size: var(--zg-code-size);
+  --code-border-width: 0px;
+  --code-comment: var(--zg-syn-comment);
+  --code-function: var(--zg-syn-function);
+  --code-important: var(--zg-syn-important);
+  --code-keyword: var(--zg-syn-keyword);
+  --code-operator: var(--zg-syn-operator);
+  --code-property: var(--zg-syn-property);
+  --code-punctuation: var(--zg-syn-punctuation);
+  --code-string: var(--zg-syn-string);
+  --code-tag: var(--zg-syn-tag);
+  --code-value: var(--zg-syn-number);
+
+  --callout-radius: calc(var(--zg-radius-window) * .6);
+  --callout-padding: 12px 14px 12px 16px;
+  --callout-title-weight: 600;
+  --callout-quote: var(--zg-gray);
+  --callout-tip: var(--zg-mint);
+  --callout-success: var(--zg-green);
+  --callout-important: var(--zg-teal);
+  --callout-example: var(--zg-indigo);
+  --callout-summary: var(--zg-teal);
+
+  --table-border-color: var(--zg-separator);
+  --table-header-background: var(--zg-bg-content-alt);
+  --table-header-weight: 600;
+  --table-row-alt-background: var(--table-background);
+  --table-selection: color-mix(in srgb, var(--zg-accent) 12%, transparent);
+
+  --image-radius: calc(var(--zg-radius-window) * .45);
+  --embed-border-start: 3px solid var(--zg-separator-strong);
+  --metadata-label-text-color: var(--zg-text-secondary);
+  --metadata-property-background-hover: var(--zg-fill);
+  --pill-radius: 999px;
+  --swatch-radius: 999px;
+
+  --graph-line: var(--zg-separator-strong);
+  --graph-node: var(--zg-text-secondary);
+  --graph-node-unresolved: var(--zg-text-tertiary);
+  --graph-node-focused: var(--zg-accent);
+  --graph-node-tag: var(--zg-green);
+  --graph-node-attachment: var(--zg-orange);
+  --canvas-dot-pattern: var(--zg-separator-strong);
+  --workspace-background-translucent: color-mix(in srgb, var(--zg-bg-sidebar) var(--zg-glass-tint), transparent);
+}
+
+/* Callout colors follow the macOS system palette. */
+body:is(.theme-light, .theme-dark) {
+  --callout-default: var(--zg-blue);
+  --callout-info: var(--zg-blue);
+  --callout-todo: var(--zg-blue);
+  --callout-question: var(--zg-orange);
+  --callout-warning: var(--zg-orange);
+  --callout-bug: var(--zg-red);
+  --callout-error: var(--zg-red);
+  --callout-fail: var(--zg-red);
+}
+
+body.theme-light {
+  --background-modifier-box-shadow: rgba(0, 0, 0, .1);
+  --background-modifier-cover: rgba(0, 0, 0, .18);
+}
+
+body.theme-dark {
+  --background-modifier-box-shadow: rgba(0, 0, 0, .4);
+  --background-modifier-cover: rgba(0, 0, 0, .38);
+}
+
+/* Round corners instead of the macOS squircle */
+body.zg-corners-round:is(.theme-light, .theme-dark) {
+  --corner-shape: round;
+}
