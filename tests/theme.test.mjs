@@ -127,8 +127,15 @@ test('manifest and package agree on the version', () => {
   assert.equal(manifest.name, 'Z-Glass');
 });
 
-test('a translucent window turns every backdrop filter off', () => {
+test('every blur goes through the glass filter, which a translucent window turns off', () => {
   // Any backdrop-filter in a transparent macOS window leaves stale frames of
-  // the scrolling sidebar behind, so the theme must switch them all off.
-  assert.match(cssWithoutComments, /body\.is-translucent \*,[^{]*\{\s*backdrop-filter: none !important;/);
+  // the scrolling sidebar behind, so the theme must be able to drop them all.
+  for (const [, value] of cssWithoutComments.matchAll(/(?<![\w-])backdrop-filter:\s*([^;]+);/g)) {
+    assert.match(value, /^var\(--zg-glass-filter(-strong)?\)$/, `backdrop-filter: ${value} bypasses the glass filter`);
+  }
+  const translucent = cssWithoutComments.match(/body\.is-translucent:is\(\.theme-light, \.theme-dark\) \{([^}]*)\}/);
+  assert.ok(translucent, 'no translucent-window block');
+  for (const name of ['--zg-glass-filter', '--zg-glass-filter-strong', '--menu-backdrop-filter', '--prompt-backdrop-filter', '--blur-s', '--blur-m', '--blur-l']) {
+    assert.match(translucent[1], new RegExp(`${name}: none;`), `${name} stays on in a translucent window`);
+  }
 });

@@ -1686,15 +1686,16 @@ body.is-translucent:not(.is-fullscreen) .workspace-split.mod-primary-split .work
    backdrop-filter, Chromium stops clearing the see-through sidebar as it
    scrolls, and old frames of the file list stay behind as faded copies. */
 body.is-translucent:is(.theme-light, .theme-dark) {
+  --zg-glass-filter: none;
+  --zg-glass-filter-strong: none;
   --menu-backdrop-filter: none;
   --prompt-backdrop-filter: none;
   --suggestion-backdrop-filter: none;
-}
-
-body.is-translucent *,
-body.is-translucent *::before,
-body.is-translucent *::after {
-  backdrop-filter: none !important;
+  --blur-s: none;
+  --blur-m: none;
+  --blur-l: none;
+  --raised-blur: none;
+  --embed-actions-blur: none;
 }
 
 /* Solid sidebar: no glass even when the window is translucent */
