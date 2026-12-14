@@ -121,22 +121,41 @@ export function buildSettings() {
     .trimEnd();
 }
 
+// The published theme drops what only helps people reading the sources:
+// comments, indentation and blank lines in the CSS, and half of the YAML
+// indentation, which stays consistent because every level is four spaces.
+export function compactCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+export function compactSettings(yaml) {
+  return yaml
+    .split('\n')
+    .filter((line) => line.trim() && !/^\s*#/.test(line))
+    .map((line) => line.replace(/^( +)/, (spaces) => ' '.repeat(spaces.length / 2)))
+    .join('\n');
+}
+
 export function buildTheme() {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
   const partials = fs.readdirSync(src).filter((f) => f.endsWith('.css')).sort();
   const header = `/*
  * ${manifest.name} ${manifest.version}, a macOS 27 theme for Obsidian.
- * Built from src/ by scripts/build.mjs. Edit the sources, not this file.
+ * Built from src/ by scripts/build.mjs, which strips comments and indentation.
+ * Read and edit the annotated sources in src/, not this file.
  * MIT License, (c) 2026 ${manifest.author}.
  */
-
 /* @settings
-
-${buildSettings()}
-
+${compactSettings(buildSettings())}
 */
 `;
-  return [header, ...partials.map((f) => fs.readFileSync(path.join(src, f), 'utf8'))].join('\n');
+  const css = partials.map((f) => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
+  return header + compactCss(css) + '\n';
 }
 
 function build() {

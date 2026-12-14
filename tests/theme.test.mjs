@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSettings, buildTheme, readBlock, TOKENS } from '../scripts/build.mjs';
+import { buildSettings, buildTheme, compactCss, readBlock, TOKENS } from '../scripts/build.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'src');
@@ -146,4 +146,12 @@ test('the CSS passes the rules of Obsidian\'s theme review', () => {
   assert.doesNotMatch(cssWithoutComments, /(^|[\s;{])-webkit-[\w-]+\s*:/m, 'uses a -webkit- prefixed property');
   assert.doesNotMatch(cssWithoutComments, /::-webkit-/, 'uses a -webkit- pseudo-element');
   assert.doesNotMatch(cssWithoutComments, /text-decoration-thickness|text-underline-offset/, 'uses partially supported text-decoration features');
+});
+
+test('compacting the CSS keeps every rule', () => {
+  const compact = compactCss(css);
+  const count = (text, ch) => text.split(ch).length - 1;
+  assert.equal(count(compact, '{'), count(cssWithoutComments, '{'));
+  assert.equal(count(compact, '}'), count(cssWithoutComments, '}'));
+  assert.ok(Buffer.byteLength(buildTheme()) < 90 * 1024, 'theme.css grew past 90 KB');
 });
