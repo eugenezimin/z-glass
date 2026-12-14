@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Navigation: file explorer, outline, bookmarks, search and tags.
+   ========================================================================== */
+
+body:not(.is-mobile) {
+  --nav-item-padding: 0 8px 0 24px;
+  --nav-item-margin-bottom: 1px;
+  --nav-item-children-margin-start: 14px;
+}
+
+body:not(.is-mobile) .workspace-leaf-content .tree-item-self {
+  min-height: var(--zg-row-height);
+  align-items: center;
+  padding-block: 0;
+}
+
+body:not(.is-mobile) .workspace-leaf-content .tree-item-self .tree-item-icon {
+  align-self: center;
+}
+
+body:not(.is-mobile) .nav-files-container {
+  padding-inline: 8px;
+}
+
+/* Selection follows macOS: tinted with the accent while the window is in
+   focus, and a neutral gray once another app takes focus. */
+body:not(.is-focused) .tree-item-self.is-active {
+  background-color: var(--zg-fill-strong);
+}
+
+/* Filled selection: the accent fills the row and the label turns white */
+body.zg-selection-filled.is-focused .tree-item-self.is-active {
+  background-color: var(--zg-accent);
+  color: #ffffff;
+}
+
+body.zg-selection-filled.is-focused .tree-item-self.is-active :is(.tree-item-icon, .nav-file-tag, .tree-item-flair) {
+  color: rgba(255, 255, 255, .85);
+}
+
+body.zg-selection-filled.is-focused .tree-item-self.is-active .nav-file-title-content::before,
+body.zg-selection-filled.is-focused .tree-item-self.is-active .nav-folder-title-content::before {
+  background-color: #ffffff;
+}
+
+/* Gray selection: never tinted */
+body.zg-selection-gray .tree-item-self.is-active {
+  background-color: var(--zg-fill-strong);
+}
+
+body.zg-selection-plain-weight .tree-item-self.is-active {
+  font-weight: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Folder and file glyphs. macOS 27 brings back colored sidebar glyphs, shown
+   in the accent while the window is in focus.
+   -------------------------------------------------------------------------- */
+body {
+  --zg-icon-folder: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1.75 4.5c0-.83.67-1.5 1.5-1.5h2.6c.4 0 .78.16 1.06.44l.9.9c.1.1.22.16.36.16h4.58c.83 0 1.5.67 1.5 1.5v5.75c0 .83-.67 1.5-1.5 1.5h-9.5c-.83 0-1.5-.67-1.5-1.5z M1.75 6.5h12.5' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'/></svg>");
+  --zg-icon-file: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.25 1.75h4.5l3.5 3.5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z M8.5 1.9v2.6c0 .55.45 1 1 1h2.6' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'/></svg>");
+  --zg-icon-canvas: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1.75' y='2.25' width='12.5' height='11.5' rx='2' fill='none' stroke='black' stroke-width='1.25'/><rect x='4' y='4.75' width='3.5' height='3' rx='.75'/><rect x='8.5' y='8.25' width='3.5' height='3' rx='.75'/></svg>");
+  --zg-icon-base: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1.75' y='2.25' width='12.5' height='11.5' rx='2' fill='none' stroke='black' stroke-width='1.25'/><path d='M1.75 6.25h12.5 M1.75 10h12.5 M6 6.25v7.5' fill='none' stroke='black' stroke-width='1.25'/></svg>");
+  --zg-icon-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1.75' y='2.75' width='12.5' height='10.5' rx='2' fill='none' stroke='black' stroke-width='1.25'/><circle cx='5.5' cy='6.25' r='1.25'/><path d='M2.5 12l3.75-3.5 2.5 2.25 2-1.75 3 2.75' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'/></svg>");
+  --zg-icon-pdf: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4.25 1.75h4.5l3.5 3.5v8a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z' fill='none' stroke='black' stroke-width='1.25' stroke-linejoin='round'/><path d='M5.5 8.5h5 M5.5 10.75h3.5' stroke='black' stroke-width='1.25' stroke-linecap='round'/></svg>");
+  --zg-nav-icon-color: var(--zg-accent);
+  --zg-nav-file-icon-color: var(--zg-text-secondary);
+}
+
+body:not(.is-focused),
+body.zg-nav-icons-mono {
+  --zg-nav-icon-color: var(--zg-text-secondary);
+}
+
+body:not(.zg-nav-icons-hidden) .nav-folder-title-content::before,
+body:not(.zg-nav-icons-hidden) .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
+  vertical-align: -3px;
+  background-color: var(--zg-nav-icon-color);
+  -webkit-mask: var(--zg-icon-folder) center / contain no-repeat;
+  mask: var(--zg-icon-folder) center / contain no-repeat;
+}
+
+body:not(.zg-nav-icons-hidden) .nav-file-title-content::before {
+  background-color: var(--zg-nav-file-icon-color);
+  -webkit-mask-image: var(--zg-icon-file);
+  mask-image: var(--zg-icon-file);
+}
+
+body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".canvas"] .nav-file-title-content::before {
+  -webkit-mask-image: var(--zg-icon-canvas);
+  mask-image: var(--zg-icon-canvas);
+}
+
+body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".base"] .nav-file-title-content::before {
+  -webkit-mask-image: var(--zg-icon-base);
+  mask-image: var(--zg-icon-base);
+}
+
+body:not(.zg-nav-icons-hidden) .nav-file-title:is([data-path$=".png"], [data-path$=".jpg"], [data-path$=".jpeg"], [data-path$=".gif"], [data-path$=".svg"], [data-path$=".webp"], [data-path$=".heic"]) .nav-file-title-content::before {
+  -webkit-mask-image: var(--zg-icon-image);
+  mask-image: var(--zg-icon-image);
+}
+
+body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".pdf"] .nav-file-title-content::before {
+  -webkit-mask-image: var(--zg-icon-pdf);
+  mask-image: var(--zg-icon-pdf);
+}
+
+/* The active note's glyph takes the accent too */
+body.is-focused:not(.zg-nav-icons-mono) .nav-file-title.is-active .nav-file-title-content::before {
+  background-color: var(--zg-accent);
+}
+
+/* While a name is being edited, the glyph would land inside the text box */
+body .nav-file-title-content[contenteditable="true"]::before,
+body .nav-folder-title-content[contenteditable="true"]::before {
+  display: none;
+}
+
+/* File extension badges read as small capsules */
+body .nav-file-tag {
+  border-radius: 999px;
+  padding: 1px 6px;
+  background-color: var(--zg-fill);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar headers and buttons
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .nav-header {
+  padding: 6px 8px 4px;
+}
+
+body:not(.is-mobile) .nav-buttons-container {
+  gap: 2px;
+  justify-content: center;
+}
+
+body:not(.is-mobile) .nav-buttons-container .clickable-icon {
+  border-radius: 999px;
+  padding: 5px 7px;
+}
+
+body:not(.is-mobile) .nav-buttons-container .clickable-icon.is-active {
+  background-color: var(--zg-accent-soft);
+  color: var(--zg-accent);
+}
+
+/* Section headings in the sidebar, as in Finder: small, secondary, semibold */
+body .tree-item.nav-folder.mod-root > .nav-folder-title,
+body .tree-item-self.is-clickable.mod-collapsible .tree-item-inner.tree-item-inner-heading {
+  color: var(--zg-text-secondary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Search results, rendered as cards inside the sidebar
+   -------------------------------------------------------------------------- */
+body .search-result-file-matches {
+  border-radius: calc(var(--zg-radius-window) * .4);
+  background-color: var(--zg-bg-content);
+  box-shadow: 0 0 0 .5px var(--zg-separator);
+  overflow: hidden;
+}
+
+body .search-result-file-match {
+  border-radius: 0;
+}
+
+body .search-result-file-match:not(:first-child) {
+  border-top: .5px solid var(--zg-separator);
+}
+
+body .search-result-file-matched-text {
+  background-color: var(--zg-highlight);
+  color: inherit;
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Vault switcher at the bottom of the left sidebar
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  border-radius: 999px;
+}
