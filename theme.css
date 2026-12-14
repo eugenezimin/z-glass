@@ -1672,7 +1672,7 @@ body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-spli
 body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tabs,
 body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tab-header-container,
 body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tabs .workspace-leaf {
-  background-color: var(--zg-bg-content) !important;
+  background-image: linear-gradient(var(--zg-bg-content), var(--zg-bg-content));
 }
 
 body.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-leaf,
