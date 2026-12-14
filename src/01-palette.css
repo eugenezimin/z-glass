@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Palette: macOS neutrals, system colors and accent presets.
+
+   Every value the user can change through Style Settings is a --zg-* variable
+   with its default declared here. Style Settings writes its values on
+   body.css-settings-manager, which outranks these defaults, so the theme
+   looks right with or without the plugin.
+   ========================================================================== */
+
+body {
+  /* Shape */
+  --zg-radius-window: 20px;
+  --zg-control-height: 28px;
+  --zg-row-height: 28px;
+  --zg-header-height: 40px;
+
+  /* Glass material */
+  --zg-glass-tint: 72%;
+  --zg-glass-blur: 24px;
+  --zg-glass-saturation: 180%;
+
+  /* Typography */
+  --zg-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", sans-serif;
+  --zg-font-text: -apple-system, BlinkMacSystemFont, "SF Pro", "Helvetica Neue", sans-serif;
+  --zg-font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, monospace;
+  --zg-line-height: 1.55;
+  --zg-line-width: 720px;
+  --zg-p-spacing: 1rem;
+  --zg-ui-size: 13px;
+
+  --zg-h1-size: 2em;
+  --zg-h2-size: 1.6em;
+  --zg-h3-size: 1.32em;
+  --zg-h4-size: 1.15em;
+  --zg-h5-size: 1em;
+  --zg-h6-size: .9em;
+  --zg-h1-weight: 700;
+  --zg-h2-weight: 700;
+  --zg-h3-weight: 600;
+  --zg-h4-weight: 600;
+  --zg-h5-weight: 600;
+  --zg-h6-weight: 600;
+  --zg-heading-font: var(--font-text);
+
+  /* Code */
+  --zg-code-size: .875em;
+  --zg-code-line-height: 1.5;
+  --zg-code-radius-scale: .5;
+  --zg-syn-keyword-weight: 600;
+  --zg-syn-comment-style: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Light appearance
+   -------------------------------------------------------------------------- */
+body.theme-light {
+  /* System colors, macOS 26 and later */
+  --zg-red: #ff383c;
+  --zg-orange: #ff8d28;
+  --zg-yellow: #ffcc00;
+  --zg-green: #34c759;
+  --zg-mint: #00c8b3;
+  --zg-teal: #00c3d0;
+  --zg-cyan: #00c0e8;
+  --zg-blue: #0088ff;
+  --zg-indigo: #6155f5;
+  --zg-purple: #cb30e0;
+  --zg-pink: #ff2d55;
+  --zg-brown: #ac7f5e;
+  --zg-gray: #8e8e93;
+
+  /* Neutrals: window, sidebar and label colors */
+  --zg-bg-content: #ffffff;
+  --zg-bg-content-alt: #f5f5f7;
+  --zg-bg-sidebar: #f2f2f5;
+  --zg-bg-sidebar-alt: #e9e9ee;
+  --zg-glass-base: #fbfbfd;
+  --zg-text: #1d1d1f;
+  --zg-text-secondary: #6e6e73;
+  --zg-text-tertiary: #a1a1a6;
+  --zg-separator: rgba(0, 0, 0, .1);
+  --zg-separator-strong: rgba(0, 0, 0, .16);
+  --zg-fill: rgba(0, 0, 0, .05);
+  --zg-fill-strong: rgba(0, 0, 0, .085);
+  --zg-control-bg: #ffffff;
+  --zg-tab-active-bg: #ffffff;
+  --zg-highlight: rgba(255, 214, 10, .45);
+
+  /* Accent preset, overridden by the accent classes below */
+  --zg-p-accent: #007aff;
+  --zg-p-accent-text: #0068da;
+  --zg-selection-tint: 16%;
+
+  /* Glass edges: macOS 27 adds a darker rim and a brighter specular line */
+  --zg-glass-edge:
+    inset 0 1px 0 rgba(255, 255, 255, .75),
+    inset 0 0 0 .5px rgba(255, 255, 255, .4),
+    0 0 0 .5px rgba(0, 0, 0, .14);
+  --zg-glass-shadow: 0 8px 28px rgba(0, 0, 0, .12), 0 1px 4px rgba(0, 0, 0, .06);
+  --zg-control-shadow:
+    0 0 0 .5px rgba(0, 0, 0, .14),
+    0 .5px 0 .5px rgba(0, 0, 0, .04),
+    0 1px 2px rgba(0, 0, 0, .06);
+  --zg-raised-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .1);
+}
+
+/* --------------------------------------------------------------------------
+   Dark appearance
+   -------------------------------------------------------------------------- */
+body.theme-dark {
+  --zg-red: #ff4245;
+  --zg-orange: #ff9230;
+  --zg-yellow: #ffd600;
+  --zg-green: #30d158;
+  --zg-mint: #00dac3;
+  --zg-teal: #00d2e0;
+  --zg-cyan: #3cd3fe;
+  --zg-blue: #0091ff;
+  --zg-indigo: #6d7cff;
+  --zg-purple: #db34f2;
+  --zg-pink: #ff375f;
+  --zg-brown: #b78a66;
+  --zg-gray: #98989d;
+
+  --zg-bg-content: #1e1e20;
+  --zg-bg-content-alt: #232326;
+  --zg-bg-sidebar: #28282b;
+  --zg-bg-sidebar-alt: #303034;
+  --zg-glass-base: #2c2c30;
+  --zg-text: #ececee;
+  --zg-text-secondary: #a1a1a6;
+  --zg-text-tertiary: #6e6e73;
+  --zg-separator: rgba(255, 255, 255, .1);
+  --zg-separator-strong: rgba(255, 255, 255, .16);
+  --zg-fill: rgba(255, 255, 255, .06);
+  --zg-fill-strong: rgba(255, 255, 255, .1);
+  --zg-control-bg: rgba(255, 255, 255, .1);
+  --zg-tab-active-bg: rgba(255, 255, 255, .13);
+  --zg-highlight: rgba(255, 214, 10, .32);
+
+  --zg-p-accent: #0a84ff;
+  --zg-p-accent-text: #3d9bff;
+  --zg-selection-tint: 30%;
+
+  --zg-glass-edge:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 0 0 .5px rgba(255, 255, 255, .08),
+    0 0 0 .5px rgba(0, 0, 0, .6);
+  --zg-glass-shadow: 0 10px 32px rgba(0, 0, 0, .42), 0 1px 4px rgba(0, 0, 0, .3);
+  --zg-control-shadow:
+    inset 0 .5px 0 rgba(255, 255, 255, .1),
+    0 0 0 .5px rgba(0, 0, 0, .5),
+    0 1px 2px rgba(0, 0, 0, .25);
+  --zg-raised-shadow: inset 0 .5px 0 rgba(255, 255, 255, .08), 0 0 0 .5px rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+/* --------------------------------------------------------------------------
+   Accent presets. Blue is the default and needs no class.
+   -------------------------------------------------------------------------- */
+body.theme-light.zg-accent-purple { --zg-p-accent: #a550a7; --zg-p-accent-text: #953d96; }
+body.theme-dark.zg-accent-purple  { --zg-p-accent: #a550a7; --zg-p-accent-text: #c77dc8; }
+body.theme-light.zg-accent-pink   { --zg-p-accent: #f74f9e; --zg-p-accent-text: #d93682; }
+body.theme-dark.zg-accent-pink    { --zg-p-accent: #f74f9e; --zg-p-accent-text: #ff6fb3; }
+body.theme-light.zg-accent-red    { --zg-p-accent: #ff5257; --zg-p-accent-text: #e0383e; }
+body.theme-dark.zg-accent-red     { --zg-p-accent: #ff5257; --zg-p-accent-text: #ff6b6f; }
+body.theme-light.zg-accent-orange { --zg-p-accent: #f7821b; --zg-p-accent-text: #c9650c; }
+body.theme-dark.zg-accent-orange  { --zg-p-accent: #f7821b; --zg-p-accent-text: #ff9a3f; }
+body.theme-light.zg-accent-yellow { --zg-p-accent: #ffc600; --zg-p-accent-text: #a87e00; }
+body.theme-dark.zg-accent-yellow  { --zg-p-accent: #ffc600; --zg-p-accent-text: #ffd23f; }
+body.theme-light.zg-accent-green  { --zg-p-accent: #62ba46; --zg-p-accent-text: #3f8f28; }
+body.theme-dark.zg-accent-green   { --zg-p-accent: #62ba46; --zg-p-accent-text: #7fd162; }
+body.theme-light.zg-accent-graphite { --zg-p-accent: #8c8c8c; --zg-p-accent-text: #5f5f63; }
+body.theme-dark.zg-accent-graphite  { --zg-p-accent: #8c8c8c; --zg-p-accent-text: #b4b4b8; }
+
+/* Follow the accent picked in Obsidian's own Appearance settings */
+body.zg-accent-obsidian {
+  --zg-p-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --zg-p-accent-text: var(--zg-p-accent);
+}
+
+/* A custom accent from Style Settings wins over every preset */
+body {
+  --zg-accent: var(--zg-accent-custom, var(--zg-p-accent));
+  --zg-accent-text: var(--zg-accent-custom, var(--zg-p-accent-text));
+  --zg-accent-hover: color-mix(in srgb, var(--zg-accent) 88%, black);
+  --zg-accent-soft: color-mix(in srgb, var(--zg-accent) var(--zg-selection-tint), transparent);
+  --zg-focus-ring: color-mix(in srgb, var(--zg-accent) 50%, transparent);
+}
