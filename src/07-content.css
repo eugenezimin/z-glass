@@ -19,15 +19,6 @@ body.zg-inline-title-small .inline-title {
   --inline-title-size: var(--h2-size);
 }
 
-/* Links read as accent text and underline on hover */
-body .markdown-rendered a:hover,
-body .cm-s-obsidian .cm-hmd-internal-link:hover,
-body .cm-s-obsidian .cm-link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
 body.zg-links-underlined:is(.theme-light, .theme-dark) {
   --link-decoration: underline;
   --link-external-decoration: underline;
