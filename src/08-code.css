@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Code: blocks, inline code and syntax highlighting.
+
+   Every token color resolves in two layers. A preset (Xcode by default)
+   defines --zg-p-<token>, and a color picked in Style Settings, written to
+   --zg-code-<token>, wins over the preset when it is set. The resolved color
+   is --zg-syn-<token>, used by both the editor and reading view.
+   ========================================================================== */
+
+body {
+  --zg-syn-bg: var(--zg-code-bg, var(--zg-p-bg));
+  --zg-syn-plain: var(--zg-code-plain, var(--zg-p-plain));
+  --zg-syn-keyword: var(--zg-code-keyword, var(--zg-p-keyword));
+  --zg-syn-atom: var(--zg-code-atom, var(--zg-p-atom));
+  --zg-syn-number: var(--zg-code-number, var(--zg-p-number));
+  --zg-syn-string: var(--zg-code-string, var(--zg-p-string));
+  --zg-syn-regex: var(--zg-code-regex, var(--zg-p-regex));
+  --zg-syn-comment: var(--zg-code-comment, var(--zg-p-comment));
+  --zg-syn-definition: var(--zg-code-definition, var(--zg-p-definition));
+  --zg-syn-function: var(--zg-code-function, var(--zg-p-function));
+  --zg-syn-type: var(--zg-code-type, var(--zg-p-type));
+  --zg-syn-builtin: var(--zg-code-builtin, var(--zg-p-builtin));
+  --zg-syn-property: var(--zg-code-property, var(--zg-p-property));
+  --zg-syn-variable: var(--zg-code-variable, var(--zg-p-variable));
+  --zg-syn-attribute: var(--zg-code-attribute, var(--zg-p-attribute));
+  --zg-syn-tag: var(--zg-code-tag, var(--zg-p-tag));
+  --zg-syn-operator: var(--zg-code-operator, var(--zg-p-operator));
+  --zg-syn-punctuation: var(--zg-code-punctuation, var(--zg-p-punctuation));
+  --zg-syn-meta: var(--zg-code-meta, var(--zg-p-meta));
+  --zg-syn-url: var(--zg-code-url, var(--zg-p-url));
+  --zg-syn-important: var(--zg-code-important, var(--zg-p-important));
+  --zg-syn-inserted: var(--zg-code-inserted, var(--zg-p-inserted));
+  --zg-syn-deleted: var(--zg-code-deleted, var(--zg-p-deleted));
+}
+
+/* --------------------------------------------------------------------------
+   Code blocks
+   -------------------------------------------------------------------------- */
+body .markdown-rendered pre {
+  padding: 14px 16px;
+  box-shadow: inset 0 0 0 .5px var(--zg-separator);
+}
+
+body .markdown-rendered pre,
+body .markdown-rendered pre code,
+body .cm-s-obsidian .HyperMD-codeblock {
+  line-height: var(--zg-code-line-height);
+}
+
+body .markdown-rendered pre code {
+  color: var(--zg-syn-plain);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock,
+body .cm-s-obsidian .HyperMD-codeblock .cm-hmd-codeblock {
+  color: var(--zg-syn-plain);
+}
+
+body.zg-code-flat .markdown-rendered pre {
+  box-shadow: none;
+}
+
+body.zg-code-nowrap:is(.theme-light, .theme-dark) {
+  --code-white-space: pre;
+}
+
+body.zg-code-no-ligatures :is(code, pre, .HyperMD-codeblock, .cm-inline-code) {
+  font-variant-ligatures: none;
+}
+
+/* The copy button and the language label sit in small glass capsules */
+body .markdown-rendered button.copy-code-button {
+  height: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: calc(var(--zg-ui-size) - 2px);
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  box-shadow: var(--zg-glass-edge);
+  backdrop-filter: blur(12px);
+}
+
+body .cm-s-obsidian .code-block-flair {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: calc(var(--zg-ui-size) - 2px);
+  background-color: var(--zg-fill);
+  color: var(--zg-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Inline code
+   -------------------------------------------------------------------------- */
+body .markdown-rendered :not(pre) > code,
+body .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  color: var(--zg-inline-code-color, var(--zg-text));
+  background-color: var(--zg-inline-code-bg, var(--zg-fill));
+  border-radius: calc(var(--zg-radius-window) * .25);
+  padding: .1em .35em;
+}
+
+body .cm-s-obsidian span.cm-inline-code.cm-formatting {
+  background-color: var(--zg-inline-code-bg, var(--zg-fill));
+  color: var(--zg-text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   Token colors in reading view (Prism)
+   -------------------------------------------------------------------------- */
+body .markdown-rendered :is(.token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--zg-syn-comment);
+  font-style: var(--zg-syn-comment-style);
+}
+
+body .markdown-rendered .token.keyword,
+body .markdown-rendered :is(.token.atrule, .token.rule) {
+  color: var(--zg-syn-keyword);
+  font-weight: var(--zg-syn-keyword-weight);
+}
+
+body .markdown-rendered :is(.token.boolean, .token.constant, .token.symbol, .token.nil) {
+  color: var(--zg-syn-atom);
+}
+
+body .markdown-rendered .token.number {
+  color: var(--zg-syn-number);
+}
+
+body .markdown-rendered :is(.token.string, .token.char, .token.template-string, .token.attr-value),
+body .markdown-rendered .language-css .token.string {
+  color: var(--zg-syn-string);
+}
+
+body .markdown-rendered .token.regex {
+  color: var(--zg-syn-regex);
+}
+
+body .markdown-rendered :is(.token.function, .token.method) {
+  color: var(--zg-syn-function);
+}
+
+body .markdown-rendered :is(.token.function-definition, .token.function .token.function) {
+  color: var(--zg-syn-definition);
+}
+
+body .markdown-rendered :is(.token.class-name, .token.selector, .token.maybe-class-name) {
+  color: var(--zg-syn-type);
+}
+
+body .markdown-rendered .token.builtin {
+  color: var(--zg-syn-builtin);
+}
+
+body .markdown-rendered :is(.token.property, .token.property-access, .token.key) {
+  color: var(--zg-syn-property);
+}
+
+body .markdown-rendered :is(.token.variable, .token.parameter, .token.entity) {
+  color: var(--zg-syn-variable);
+}
+
+body .markdown-rendered :is(.token.attr-name, .token.decorator, .token.annotation) {
+  color: var(--zg-syn-attribute);
+}
+
+body .markdown-rendered .token.tag {
+  color: var(--zg-syn-tag);
+}
+
+body .markdown-rendered .token.operator {
+  color: var(--zg-syn-operator);
+}
+
+body .markdown-rendered .token.punctuation {
+  color: var(--zg-syn-punctuation);
+}
+
+body .markdown-rendered :is(.token.directive, .token.macro, .token.preprocessor, .token.namespace, .token.shebang) {
+  color: var(--zg-syn-meta);
+  opacity: 1;
+}
+
+body .markdown-rendered .token.url {
+  color: var(--zg-syn-url);
+}
+
+body .markdown-rendered :is(.token.important, .token.escape) {
+  color: var(--zg-syn-important);
+}
+
+body .markdown-rendered .token.inserted {
+  color: var(--zg-syn-inserted);
+}
+
+body .markdown-rendered .token.deleted {
+  color: var(--zg-syn-deleted);
+}
+
+/* Tags in markup keep their own parts apart */
+body .markdown-rendered .token.tag .token.punctuation {
+  color: var(--zg-syn-punctuation);
+}
+
+body .markdown-rendered .token.tag .token.attr-name {
+  color: var(--zg-syn-attribute);
+}
+
+/* --------------------------------------------------------------------------
+   Token colors in the editor (CodeMirror)
+   -------------------------------------------------------------------------- */
+body .cm-s-obsidian .HyperMD-codeblock .cm-comment {
+  color: var(--zg-syn-comment);
+  font-style: var(--zg-syn-comment-style);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-keyword {
+  color: var(--zg-syn-keyword);
+  font-weight: var(--zg-syn-keyword-weight);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-atom {
+  color: var(--zg-syn-atom);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-number {
+  color: var(--zg-syn-number);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock :is(.cm-string, .cm-string-2) {
+  color: var(--zg-syn-string);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-def {
+  color: var(--zg-syn-definition);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock :is(.cm-type, .cm-variable-3, .cm-qualifier) {
+  color: var(--zg-syn-type);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-builtin {
+  color: var(--zg-syn-builtin);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-property {
+  color: var(--zg-syn-property);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock :is(.cm-variable, .cm-variable-2) {
+  color: var(--zg-syn-variable);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-attribute {
+  color: var(--zg-syn-attribute);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-tag {
+  color: var(--zg-syn-tag);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-operator {
+  color: var(--zg-syn-operator);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock :is(.cm-punctuation, .cm-bracket) {
+  color: var(--zg-syn-punctuation);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-meta {
+  color: var(--zg-syn-meta);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-link {
+  color: var(--zg-syn-url);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock .cm-positive {
+  color: var(--zg-syn-inserted);
+}
+
+body .cm-s-obsidian .HyperMD-codeblock :is(.cm-negative, .cm-error) {
+  color: var(--zg-syn-deleted);
+}
