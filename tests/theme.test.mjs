@@ -139,3 +139,11 @@ test('every blur goes through the glass filter, which a translucent window turns
     assert.match(translucent[1], new RegExp(`${name}: none;`), `${name} stays on in a translucent window`);
   }
 });
+
+test('the CSS passes the rules of Obsidian\'s theme review', () => {
+  assert.doesNotMatch(cssWithoutComments, /!important/, 'uses !important');
+  assert.doesNotMatch(cssWithoutComments, /:has\(/, 'uses :has');
+  assert.doesNotMatch(cssWithoutComments, /(^|[\s;{])-webkit-[\w-]+\s*:/m, 'uses a -webkit- prefixed property');
+  assert.doesNotMatch(cssWithoutComments, /::-webkit-/, 'uses a -webkit- pseudo-element');
+  assert.doesNotMatch(cssWithoutComments, /text-decoration-thickness|text-underline-offset/, 'uses partially supported text-decoration features');
+});
