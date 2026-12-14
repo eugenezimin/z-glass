@@ -1968,6 +1968,14 @@ body:not(.is-mobile) .nav-files-container {
   padding-inline: 8px;
 }
 
+/* Obsidian's virtual list opens every folder with a 0.1px spacer, which
+   pushes all the rows below it off the pixel grid. A matching negative margin
+   cancels it without touching the spacer's height, which Obsidian manages. */
+body .nav-files-container > div > div:first-child:not(.tree-item),
+body .nav-files-container .tree-item-children > div:first-child:not(.tree-item) {
+  margin-bottom: -0.1px !important;
+}
+
 /* Selection follows macOS: tinted with the accent while the window is in
    focus, and a neutral gray once another app takes focus. */
 body:not(.is-focused) .tree-item-self.is-active {
