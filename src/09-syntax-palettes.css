@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Syntax palettes. Xcode is the default and needs no class; the others are
+   picked in Style Settings. Any single token can still be overridden there.
+   ========================================================================== */
+
+/* Xcode, light */
+body.theme-light {
+  --zg-p-bg: #f5f5f7;
+  --zg-p-plain: #1d1d1f;
+  --zg-p-keyword: #9b2393;
+  --zg-p-atom: #9b2393;
+  --zg-p-number: #1c00cf;
+  --zg-p-string: #c41a16;
+  --zg-p-regex: #d12f1b;
+  --zg-p-comment: #5d6c79;
+  --zg-p-definition: #0f68a0;
+  --zg-p-function: #6c36a9;
+  --zg-p-type: #3900a0;
+  --zg-p-builtin: #5c2699;
+  --zg-p-property: #326d74;
+  --zg-p-variable: #1d1d1f;
+  --zg-p-attribute: #815f03;
+  --zg-p-tag: #0b4f79;
+  --zg-p-operator: #1d1d1f;
+  --zg-p-punctuation: #3c3c43;
+  --zg-p-meta: #643820;
+  --zg-p-url: #0e0eff;
+  --zg-p-important: #643820;
+  --zg-p-inserted: #1a7f37;
+  --zg-p-deleted: #c41a16;
+}
+
+/* Xcode, dark */
+body.theme-dark {
+  --zg-p-bg: #252529;
+  --zg-p-plain: #dfdfe0;
+  --zg-p-keyword: #ff7ab2;
+  --zg-p-atom: #ff7ab2;
+  --zg-p-number: #d9c97c;
+  --zg-p-string: #ff8170;
+  --zg-p-regex: #ff8170;
+  --zg-p-comment: #7f8c98;
+  --zg-p-definition: #4eb0cc;
+  --zg-p-function: #a167e6;
+  --zg-p-type: #d0a8ff;
+  --zg-p-builtin: #b281eb;
+  --zg-p-property: #67b7a4;
+  --zg-p-variable: #dfdfe0;
+  --zg-p-attribute: #cc9768;
+  --zg-p-tag: #6bdfff;
+  --zg-p-operator: #dfdfe0;
+  --zg-p-punctuation: #b8b8bd;
+  --zg-p-meta: #fd8f3f;
+  --zg-p-url: #6699ff;
+  --zg-p-important: #fd8f3f;
+  --zg-p-inserted: #6bd68a;
+  --zg-p-deleted: #ff8170;
+}
+
+/* GitHub, light */
+body.theme-light.zg-syntax-github {
+  --zg-p-bg: #f6f8fa;
+  --zg-p-plain: #1f2328;
+  --zg-p-keyword: #cf222e;
+  --zg-p-atom: #0550ae;
+  --zg-p-number: #0550ae;
+  --zg-p-string: #0a3069;
+  --zg-p-regex: #116329;
+  --zg-p-comment: #59636e;
+  --zg-p-definition: #8250df;
+  --zg-p-function: #8250df;
+  --zg-p-type: #953800;
+  --zg-p-builtin: #0550ae;
+  --zg-p-property: #0550ae;
+  --zg-p-variable: #1f2328;
+  --zg-p-attribute: #0550ae;
+  --zg-p-tag: #116329;
+  --zg-p-operator: #cf222e;
+  --zg-p-punctuation: #1f2328;
+  --zg-p-meta: #cf222e;
+  --zg-p-url: #0a3069;
+  --zg-p-important: #cf222e;
+  --zg-p-inserted: #116329;
+  --zg-p-deleted: #82071e;
+}
+
+/* GitHub, dark */
+body.theme-dark.zg-syntax-github {
+  --zg-p-bg: #161b22;
+  --zg-p-plain: #e6edf3;
+  --zg-p-keyword: #ff7b72;
+  --zg-p-atom: #79c0ff;
+  --zg-p-number: #79c0ff;
+  --zg-p-string: #a5d6ff;
+  --zg-p-regex: #7ee787;
+  --zg-p-comment: #8b949e;
+  --zg-p-definition: #d2a8ff;
+  --zg-p-function: #d2a8ff;
+  --zg-p-type: #ffa657;
+  --zg-p-builtin: #79c0ff;
+  --zg-p-property: #79c0ff;
+  --zg-p-variable: #e6edf3;
+  --zg-p-attribute: #79c0ff;
+  --zg-p-tag: #7ee787;
+  --zg-p-operator: #ff7b72;
+  --zg-p-punctuation: #e6edf3;
+  --zg-p-meta: #ff7b72;
+  --zg-p-url: #a5d6ff;
+  --zg-p-important: #ff7b72;
+  --zg-p-inserted: #7ee787;
+  --zg-p-deleted: #ffa198;
+}
+
+/* Solarized, light */
+body.theme-light.zg-syntax-solarized {
+  --zg-p-bg: #fdf6e3;
+  --zg-p-plain: #657b83;
+  --zg-p-keyword: #859900;
+  --zg-p-atom: #2aa198;
+  --zg-p-number: #d33682;
+  --zg-p-string: #2aa198;
+  --zg-p-regex: #dc322f;
+  --zg-p-comment: #93a1a1;
+  --zg-p-definition: #268bd2;
+  --zg-p-function: #268bd2;
+  --zg-p-type: #b58900;
+  --zg-p-builtin: #cb4b16;
+  --zg-p-property: #268bd2;
+  --zg-p-variable: #657b83;
+  --zg-p-attribute: #b58900;
+  --zg-p-tag: #268bd2;
+  --zg-p-operator: #859900;
+  --zg-p-punctuation: #586e75;
+  --zg-p-meta: #cb4b16;
+  --zg-p-url: #6c71c4;
+  --zg-p-important: #dc322f;
+  --zg-p-inserted: #859900;
+  --zg-p-deleted: #dc322f;
+}
+
+/* Solarized, dark */
+body.theme-dark.zg-syntax-solarized {
+  --zg-p-bg: #002b36;
+  --zg-p-plain: #839496;
+  --zg-p-keyword: #859900;
+  --zg-p-atom: #2aa198;
+  --zg-p-number: #d33682;
+  --zg-p-string: #2aa198;
+  --zg-p-regex: #dc322f;
+  --zg-p-comment: #586e75;
+  --zg-p-definition: #268bd2;
+  --zg-p-function: #268bd2;
+  --zg-p-type: #b58900;
+  --zg-p-builtin: #cb4b16;
+  --zg-p-property: #268bd2;
+  --zg-p-variable: #839496;
+  --zg-p-attribute: #b58900;
+  --zg-p-tag: #268bd2;
+  --zg-p-operator: #859900;
+  --zg-p-punctuation: #93a1a1;
+  --zg-p-meta: #cb4b16;
+  --zg-p-url: #6c71c4;
+  --zg-p-important: #dc322f;
+  --zg-p-inserted: #859900;
+  --zg-p-deleted: #dc322f;
+}
+
+/* Aurora, light: an original palette drawn from the macOS system colors */
+body.theme-light.zg-syntax-aurora {
+  --zg-p-bg: #f7f7fa;
+  --zg-p-plain: #1d1d1f;
+  --zg-p-keyword: #d12f7a;
+  --zg-p-atom: #6155f5;
+  --zg-p-number: #6155f5;
+  --zg-p-string: #c2580a;
+  --zg-p-regex: #b8460d;
+  --zg-p-comment: #8e8e93;
+  --zg-p-definition: #0a7a8f;
+  --zg-p-function: #0071c2;
+  --zg-p-type: #8a3fc7;
+  --zg-p-builtin: #0a7a8f;
+  --zg-p-property: #2c7a4b;
+  --zg-p-variable: #1d1d1f;
+  --zg-p-attribute: #a86a00;
+  --zg-p-tag: #0071c2;
+  --zg-p-operator: #6e6e73;
+  --zg-p-punctuation: #6e6e73;
+  --zg-p-meta: #a86a00;
+  --zg-p-url: #0071c2;
+  --zg-p-important: #d12f7a;
+  --zg-p-inserted: #248a3d;
+  --zg-p-deleted: #d70015;
+}
+
+/* Aurora, dark */
+body.theme-dark.zg-syntax-aurora {
+  --zg-p-bg: #232329;
+  --zg-p-plain: #ececee;
+  --zg-p-keyword: #ff6fae;
+  --zg-p-atom: #a99bff;
+  --zg-p-number: #a99bff;
+  --zg-p-string: #ffb05c;
+  --zg-p-regex: #ff9a52;
+  --zg-p-comment: #8e8e93;
+  --zg-p-definition: #5fd4e6;
+  --zg-p-function: #64b5ff;
+  --zg-p-type: #d59cff;
+  --zg-p-builtin: #5fd4e6;
+  --zg-p-property: #7bd88f;
+  --zg-p-variable: #ececee;
+  --zg-p-attribute: #ffd36b;
+  --zg-p-tag: #64b5ff;
+  --zg-p-operator: #a1a1a6;
+  --zg-p-punctuation: #a1a1a6;
+  --zg-p-meta: #ffd36b;
+  --zg-p-url: #64b5ff;
+  --zg-p-important: #ff6fae;
+  --zg-p-inserted: #30d158;
+  --zg-p-deleted: #ff6961;
+}
+
+/* Monochrome: grays for structure and the accent for literals */
+body.zg-syntax-mono:is(.theme-light, .theme-dark) {
+  --zg-p-bg: var(--zg-bg-content-alt);
+  --zg-p-plain: var(--zg-text);
+  --zg-p-keyword: var(--zg-text);
+  --zg-p-atom: var(--zg-accent-text);
+  --zg-p-number: var(--zg-accent-text);
+  --zg-p-string: var(--zg-accent-text);
+  --zg-p-regex: var(--zg-accent-text);
+  --zg-p-comment: var(--zg-text-tertiary);
+  --zg-p-definition: var(--zg-text);
+  --zg-p-function: var(--zg-text);
+  --zg-p-type: var(--zg-text-secondary);
+  --zg-p-builtin: var(--zg-text-secondary);
+  --zg-p-property: var(--zg-text);
+  --zg-p-variable: var(--zg-text);
+  --zg-p-attribute: var(--zg-text-secondary);
+  --zg-p-tag: var(--zg-accent-text);
+  --zg-p-operator: var(--zg-text-secondary);
+  --zg-p-punctuation: var(--zg-text-tertiary);
+  --zg-p-meta: var(--zg-text-secondary);
+  --zg-p-url: var(--zg-accent-text);
+  --zg-p-important: var(--zg-accent-text);
+  --zg-p-inserted: var(--zg-green);
+  --zg-p-deleted: var(--zg-red);
+}
+
+/* Use the note's own background behind code instead of the palette's */
+body.zg-code-bg-page:is(.theme-light, .theme-dark) {
+  --zg-p-bg: var(--zg-bg-content-alt);
+}
