@@ -52,7 +52,7 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt {
   border: none;
   border-radius: calc(var(--zg-radius-window) + 6px);
   padding: 6px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
 }
@@ -133,7 +133,7 @@ body .suggestion-container {
   border: none;
   border-radius: calc(var(--zg-radius-window) * .6);
   padding: 5px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
 }

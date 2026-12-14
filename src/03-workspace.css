@@ -321,7 +321,7 @@ body:not(.is-mobile):not(.zg-status-classic) .status-bar {
   padding: 2px 6px;
   border: none;
   border-radius: 999px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .1);
 }

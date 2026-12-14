@@ -75,7 +75,7 @@ body .markdown-rendered button.copy-code-button {
   border-radius: 999px;
   font-size: calc(var(--zg-ui-size) - 2px);
   font-weight: 500;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   box-shadow: var(--zg-glass-edge);
   backdrop-filter: blur(12px);
 }

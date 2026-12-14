@@ -186,3 +186,14 @@ body {
   --zg-accent-soft: color-mix(in srgb, var(--zg-accent) var(--zg-selection-tint), transparent);
   --zg-focus-ring: color-mix(in srgb, var(--zg-accent) 50%, transparent);
 }
+
+/* Glass surfaces that blur what lies behind them. A translucent window can't
+   blur (see 03-workspace.css), so there the surfaces carry more color to stay
+   readable without it. */
+body {
+  --zg-glass-surface: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+}
+
+body.is-translucent {
+  --zg-glass-surface: color-mix(in srgb, var(--zg-glass-base) max(var(--zg-glass-tint), 94%), transparent);
+}

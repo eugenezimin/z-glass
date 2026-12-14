@@ -141,7 +141,7 @@ body:is(.theme-light, .theme-dark) {
   --menu-radius: calc(var(--zg-radius-window) * .6);
   --menu-padding: 5px;
   --menu-border-width: 0px;
-  --menu-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --menu-background: var(--zg-glass-surface);
   --menu-backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   --menu-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
   --modal-background: var(--zg-bg-content);
@@ -152,7 +152,7 @@ body:is(.theme-light, .theme-dark) {
   --tooltip-color: var(--zg-text);
   --tooltip-radius: calc(var(--zg-radius-window) * .4);
   --tooltip-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .14);
-  --notice-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --notice-background: var(--zg-glass-surface);
   --notice-color: var(--zg-text);
   --notice-radius: calc(var(--zg-radius-window) * .8);
   --notice-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);

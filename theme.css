@@ -1294,6 +1294,17 @@ body {
   --zg-focus-ring: color-mix(in srgb, var(--zg-accent) 50%, transparent);
 }
 
+/* Glass surfaces that blur what lies behind them. A translucent window can't
+   blur (see 03-workspace.css), so there the surfaces carry more color to stay
+   readable without it. */
+body {
+  --zg-glass-surface: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+}
+
+body.is-translucent {
+  --zg-glass-surface: color-mix(in srgb, var(--zg-glass-base) max(var(--zg-glass-tint), 94%), transparent);
+}
+
 /* ==========================================================================
    Obsidian variables, mapped from the palette.
 
@@ -1437,7 +1448,7 @@ body:is(.theme-light, .theme-dark) {
   --menu-radius: calc(var(--zg-radius-window) * .6);
   --menu-padding: 5px;
   --menu-border-width: 0px;
-  --menu-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --menu-background: var(--zg-glass-surface);
   --menu-backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   --menu-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
   --modal-background: var(--zg-bg-content);
@@ -1448,7 +1459,7 @@ body:is(.theme-light, .theme-dark) {
   --tooltip-color: var(--zg-text);
   --tooltip-radius: calc(var(--zg-radius-window) * .4);
   --tooltip-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .14);
-  --notice-background: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  --notice-background: var(--zg-glass-surface);
   --notice-color: var(--zg-text);
   --notice-radius: calc(var(--zg-radius-window) * .8);
   --notice-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
@@ -1926,7 +1937,7 @@ body:not(.is-mobile):not(.zg-status-classic) .status-bar {
   padding: 2px 6px;
   border: none;
   border-radius: 999px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .1);
 }
@@ -2362,7 +2373,7 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt {
   border: none;
   border-radius: calc(var(--zg-radius-window) + 6px);
   padding: 6px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
 }
@@ -2443,7 +2454,7 @@ body .suggestion-container {
   border: none;
   border-radius: calc(var(--zg-radius-window) * .6);
   padding: 5px;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
   box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
 }
@@ -2828,7 +2839,7 @@ body .markdown-rendered button.copy-code-button {
   border-radius: 999px;
   font-size: calc(var(--zg-ui-size) - 2px);
   font-weight: 500;
-  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  background-color: var(--zg-glass-surface);
   box-shadow: var(--zg-glass-edge);
   backdrop-filter: blur(12px);
 }
