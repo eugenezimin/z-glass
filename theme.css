@@ -1949,14 +1949,19 @@ body:not(.is-mobile) {
   --nav-item-children-margin-start: 14px;
 }
 
+/* Rows keep every box on whole pixels. Text centered in a row with a
+   fractional line height lands between pixels, and hovering then repaints it
+   one pixel off, which reads as text twitching under the pointer. */
 body:not(.is-mobile) .workspace-leaf-content .tree-item-self {
   min-height: var(--zg-row-height);
   align-items: center;
   padding-block: 0;
+  line-height: 18px;
 }
 
 body:not(.is-mobile) .workspace-leaf-content .tree-item-self .tree-item-icon {
   align-self: center;
+  height: 18px;
 }
 
 body:not(.is-mobile) .nav-files-container {
@@ -2019,8 +2024,9 @@ body:not(.zg-nav-icons-hidden) .nav-file-title-content::before {
   display: inline-block;
   width: 16px;
   height: 16px;
+  margin-block-start: 1px;
   margin-inline-end: 6px;
-  vertical-align: -3px;
+  vertical-align: top;
   background-color: var(--zg-nav-icon-color);
   -webkit-mask: var(--zg-icon-folder) center / contain no-repeat;
   mask: var(--zg-icon-folder) center / contain no-repeat;
