@@ -1305,6 +1305,13 @@ body.is-translucent {
   --zg-glass-surface: color-mix(in srgb, var(--zg-glass-base) max(var(--zg-glass-tint), 94%), transparent);
 }
 
+/* Every blur in the theme goes through these, so a translucent window can
+   turn all of them off at once. */
+body {
+  --zg-glass-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  --zg-glass-filter-strong: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
+}
+
 /* ==========================================================================
    Obsidian variables, mapped from the palette.
 
@@ -1449,7 +1456,7 @@ body:is(.theme-light, .theme-dark) {
   --menu-padding: 5px;
   --menu-border-width: 0px;
   --menu-background: var(--zg-glass-surface);
-  --menu-backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  --menu-backdrop-filter: var(--zg-glass-filter);
   --menu-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
   --modal-background: var(--zg-bg-content);
   --modal-border-width: 0px;
@@ -1953,7 +1960,7 @@ body:not(.is-mobile):not(.zg-status-classic) .status-bar {
   border: none;
   border-radius: 999px;
   background-color: var(--zg-glass-surface);
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   box-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .1);
 }
 
@@ -2379,7 +2386,7 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt {
   border-radius: calc(var(--zg-radius-window) + 6px);
   padding: 6px;
   background-color: var(--zg-glass-surface);
-  backdrop-filter: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter-strong);
   box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
 }
 
@@ -2455,7 +2462,7 @@ body .suggestion-container {
   border-radius: calc(var(--zg-radius-window) * .6);
   padding: 5px;
   background-color: var(--zg-glass-surface);
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
 }
 
@@ -2542,7 +2549,7 @@ body .popover.hover-popover {
 }
 
 body .tooltip {
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   font-weight: 400;
 }
 
@@ -2551,7 +2558,7 @@ body .tooltip .tooltip-arrow {
 }
 
 body .notice {
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   font-weight: 500;
   padding: 12px 16px;
 }
@@ -2832,7 +2839,7 @@ body .markdown-rendered button.copy-code-button {
   font-weight: 500;
   background-color: var(--zg-glass-surface);
   box-shadow: var(--zg-glass-edge);
-  backdrop-filter: blur(12px);
+  backdrop-filter: var(--zg-glass-filter);
 }
 
 body .cm-s-obsidian .code-block-flair {

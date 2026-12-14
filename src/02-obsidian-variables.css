@@ -142,7 +142,7 @@ body:is(.theme-light, .theme-dark) {
   --menu-padding: 5px;
   --menu-border-width: 0px;
   --menu-background: var(--zg-glass-surface);
-  --menu-backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  --menu-backdrop-filter: var(--zg-glass-filter);
   --menu-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
   --modal-background: var(--zg-bg-content);
   --modal-border-width: 0px;

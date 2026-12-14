@@ -77,7 +77,7 @@ body .markdown-rendered button.copy-code-button {
   font-weight: 500;
   background-color: var(--zg-glass-surface);
   box-shadow: var(--zg-glass-edge);
-  backdrop-filter: blur(12px);
+  backdrop-filter: var(--zg-glass-filter);
 }
 
 body .cm-s-obsidian .code-block-flair {

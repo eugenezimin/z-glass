@@ -53,7 +53,7 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt {
   border-radius: calc(var(--zg-radius-window) + 6px);
   padding: 6px;
   background-color: var(--zg-glass-surface);
-  backdrop-filter: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter-strong);
   box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
 }
 
@@ -129,7 +129,7 @@ body .suggestion-container {
   border-radius: calc(var(--zg-radius-window) * .6);
   padding: 5px;
   background-color: var(--zg-glass-surface);
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
 }
 
@@ -216,7 +216,7 @@ body .popover.hover-popover {
 }
 
 body .tooltip {
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   font-weight: 400;
 }
 
@@ -225,7 +225,7 @@ body .tooltip .tooltip-arrow {
 }
 
 body .notice {
-  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  backdrop-filter: var(--zg-glass-filter);
   font-weight: 500;
   padding: 12px 16px;
 }
