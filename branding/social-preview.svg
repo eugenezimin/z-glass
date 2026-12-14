@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1a3a"/>
+      <stop offset="1" stop-color="#1a4fd0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="iconShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g filter="url(#glow)" opacity="0.45">
+    <circle cx="1120" cy="90" r="150" fill="#5fd4e6"/>
+    <circle cx="1180" cy="600" r="170" fill="#ff6fae"/>
+  </g>
+  <image href="icon.svg" x="110" y="170" width="300" height="300" filter="url(#iconShadow)"/>
+  <g font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="482" y="262" font-size="96" font-weight="700" fill="#ffffff" letter-spacing="-2">Z-Glass</text>
+    <text x="484" y="338" font-size="34" font-weight="600" fill="#c7d7ff">A macOS 27 theme for Obsidian,</text>
+    <text x="484" y="384" font-size="34" font-weight="600" fill="#c7d7ff">with Liquid Glass and every knob.</text>
+    <g font-size="21" font-weight="600" fill="#e6ecff">
+      <rect x="482" y="432" width="168" height="44" rx="22" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="566" y="461" text-anchor="middle">Liquid Glass</text>
+      <rect x="664" y="432" width="160" height="44" rx="22" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="744" y="461" text-anchor="middle">109 options</text>
+      <rect x="838" y="432" width="212" height="44" rx="22" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="944" y="461" text-anchor="middle">5 syntax palettes</text>
+    </g>
+  </g>
+</svg>
