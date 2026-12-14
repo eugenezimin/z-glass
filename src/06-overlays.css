@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Overlays: menus, the command palette, modals, settings, popovers,
+   tooltips, notices and editor suggestions.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Context menus: glass, with the accent filling the highlighted item
+   -------------------------------------------------------------------------- */
+body .menu {
+  border: none;
+}
+
+body .menu-item {
+  border-radius: calc(var(--menu-radius) - var(--menu-padding));
+  padding-block: 4px;
+  font-size: var(--zg-ui-size);
+}
+
+body .menu-item:not(.is-label):not(.is-disabled).selected {
+  background-color: var(--zg-accent);
+  color: #ffffff;
+}
+
+body .menu-item:not(.is-label):not(.is-disabled).selected :is(.menu-item-icon, .menu-item-desc, .svg-icon) {
+  color: #ffffff;
+}
+
+body .menu-item.is-warning:not(.is-disabled).selected {
+  background-color: var(--zg-red);
+  color: #ffffff;
+}
+
+body .menu-separator {
+  margin-inline: 10px;
+  border-color: var(--zg-separator);
+}
+
+body.zg-menu-tinted .menu-item:not(.is-label):not(.is-disabled).selected {
+  background-color: var(--zg-accent-soft);
+  color: var(--zg-text);
+}
+
+body.zg-menu-tinted .menu-item:not(.is-label):not(.is-disabled).selected :is(.menu-item-icon, .menu-item-desc, .svg-icon) {
+  color: var(--zg-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Command palette and quick switcher, drawn as Spotlight: a large glass
+   search field with the results underneath.
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile):not(.zg-palette-standard) .prompt {
+  border: none;
+  border-radius: calc(var(--zg-radius-window) + 6px);
+  padding: 6px;
+  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  backdrop-filter: blur(calc(var(--zg-glass-blur) * 1.5)) saturate(var(--zg-glass-saturation));
+  box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .modal-container:has(.prompt) .modal-bg {
+  background-color: transparent;
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) input.prompt-input {
+  height: 52px;
+  font-size: 21px;
+  font-weight: 400;
+  padding-inline-start: 46px;
+  border-bottom: none;
+  background-color: transparent;
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .prompt-input-container::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  background-color: var(--zg-text-secondary);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='1.8'/><path d='M12.8 12.8l4.2 4.2' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='1.8'/><path d='M12.8 12.8l4.2 4.2' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>") center / contain no-repeat;
+  pointer-events: none;
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .prompt-results {
+  padding: 4px 0 2px;
+  border-top: .5px solid var(--zg-separator);
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .prompt-results:empty {
+  border-top: none;
+  padding: 0;
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .prompt .suggestion-item {
+  border-radius: calc(var(--zg-radius-window) * .6);
+  padding-block: 7px;
+}
+
+body:not(.is-mobile):not(.zg-palette-standard) .prompt-instructions {
+  border-top: .5px solid var(--zg-separator);
+  color: var(--zg-text-tertiary);
+}
+
+/* Highlighted results take the accent, as in Spotlight and menus */
+body .suggestion-item.is-selected {
+  background-color: var(--zg-accent);
+  color: #ffffff;
+}
+
+body .suggestion-item.is-selected :is(.suggestion-note, .suggestion-flair, .suggestion-aux, .suggestion-hotkey, .suggestion-highlight, .svg-icon) {
+  color: rgba(255, 255, 255, .85);
+}
+
+body .suggestion-item.is-selected kbd,
+body .suggestion-item.is-selected .suggestion-hotkey {
+  background-color: rgba(255, 255, 255, .18);
+}
+
+body .suggestion-highlight {
+  color: var(--zg-accent-text);
+  font-weight: 600;
+}
+
+body .suggestion-item.is-selected .suggestion-highlight {
+  color: #ffffff;
+}
+
+/* Editor autocomplete and link suggestions */
+body .suggestion-container {
+  border: none;
+  border-radius: calc(var(--zg-radius-window) * .6);
+  padding: 5px;
+  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
+}
+
+body .suggestion-container .suggestion-item {
+  border-radius: calc(var(--zg-radius-window) * .6 - 5px);
+}
+
+/* --------------------------------------------------------------------------
+   Modals
+   -------------------------------------------------------------------------- */
+body .modal {
+  border: none;
+}
+
+body .modal-close-button {
+  border-radius: 999px;
+}
+
+body .modal-title {
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Settings, laid out like System Settings
+   -------------------------------------------------------------------------- */
+body .modal.mod-settings .vertical-tab-header {
+  background-color: var(--zg-bg-sidebar);
+  border-inline-end: none;
+  padding-inline: 10px;
+}
+
+body .vertical-tab-header-group-title {
+  color: var(--zg-text-tertiary);
+  font-weight: 600;
+  font-size: calc(var(--zg-ui-size) - 2px);
+}
+
+body .vertical-tab-nav-item {
+  border-radius: calc(var(--zg-radius-window) * .4);
+  color: var(--zg-text);
+  font-size: var(--zg-ui-size);
+  padding-block: 5px;
+}
+
+body .vertical-tab-nav-item:hover {
+  background-color: var(--zg-fill);
+}
+
+body .vertical-tab-nav-item.is-active {
+  background-color: var(--zg-accent);
+  color: #ffffff;
+}
+
+body .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: #ffffff;
+}
+
+body:not(.is-focused) .vertical-tab-nav-item.is-active {
+  background-color: var(--zg-fill-strong);
+  color: var(--zg-text);
+}
+
+body .setting-group .setting-items {
+  box-shadow: 0 0 0 .5px var(--zg-separator);
+}
+
+body .setting-item-name {
+  font-weight: 400;
+}
+
+body .setting-item-description {
+  color: var(--zg-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Hover previews, tooltips and notices
+   -------------------------------------------------------------------------- */
+body .popover.hover-popover {
+  border: none;
+  border-radius: calc(var(--zg-radius-window) * .8);
+  box-shadow: var(--zg-glass-edge), var(--zg-glass-shadow);
+  overflow: hidden;
+}
+
+body .tooltip {
+  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  font-weight: 400;
+}
+
+body .tooltip .tooltip-arrow {
+  display: none;
+}
+
+body .notice {
+  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  font-weight: 500;
+  padding: 12px 16px;
+}
+
+body .notice-container {
+  gap: 8px;
+}
+
+/* Keyboard shortcuts drawn as small key caps */
+body kbd,
+body .setting-hotkey {
+  border-radius: calc(var(--zg-radius-window) * .25);
+  background-color: var(--zg-fill);
+  box-shadow: inset 0 -1px 0 var(--zg-separator);
+}
