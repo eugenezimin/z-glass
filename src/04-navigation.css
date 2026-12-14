@@ -87,33 +87,27 @@ body:not(.zg-nav-icons-hidden) .nav-file-title-content::before {
   margin-inline-end: 6px;
   vertical-align: top;
   background-color: var(--zg-nav-icon-color);
-  -webkit-mask: var(--zg-icon-folder) center / contain no-repeat;
   mask: var(--zg-icon-folder) center / contain no-repeat;
 }
 
 body:not(.zg-nav-icons-hidden) .nav-file-title-content::before {
   background-color: var(--zg-nav-file-icon-color);
-  -webkit-mask-image: var(--zg-icon-file);
   mask-image: var(--zg-icon-file);
 }
 
 body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".canvas"] .nav-file-title-content::before {
-  -webkit-mask-image: var(--zg-icon-canvas);
   mask-image: var(--zg-icon-canvas);
 }
 
 body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".base"] .nav-file-title-content::before {
-  -webkit-mask-image: var(--zg-icon-base);
   mask-image: var(--zg-icon-base);
 }
 
 body:not(.zg-nav-icons-hidden) .nav-file-title:is([data-path$=".png"], [data-path$=".jpg"], [data-path$=".jpeg"], [data-path$=".gif"], [data-path$=".svg"], [data-path$=".webp"], [data-path$=".heic"]) .nav-file-title-content::before {
-  -webkit-mask-image: var(--zg-icon-image);
   mask-image: var(--zg-icon-image);
 }
 
 body:not(.zg-nav-icons-hidden) .nav-file-title[data-path$=".pdf"] .nav-file-title-content::before {
-  -webkit-mask-image: var(--zg-icon-pdf);
   mask-image: var(--zg-icon-pdf);
 }
 

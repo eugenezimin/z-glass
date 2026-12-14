@@ -79,7 +79,6 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt-input-container::before {
   height: 20px;
   transform: translateY(-50%);
   background-color: var(--zg-text-secondary);
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='1.8'/><path d='M12.8 12.8l4.2 4.2' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>") center / contain no-repeat;
   mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='8.5' cy='8.5' r='5.75' fill='none' stroke='black' stroke-width='1.8'/><path d='M12.8 12.8l4.2 4.2' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>") center / contain no-repeat;
   pointer-events: none;
 }

@@ -164,7 +164,3 @@ body:not(.is-mobile) {
   --scrollbar-height: 11px;
   --scrollbar-border-width: 3px;
 }
-
-body:not(.is-mobile) ::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-}
