@@ -1675,6 +1675,21 @@ body.is-translucent:not(.is-fullscreen) .workspace-split.mod-primary-split .work
   background-color: transparent;
 }
 
+/* No blur in a translucent window. Once anything on the page uses
+   backdrop-filter, Chromium stops clearing the see-through sidebar as it
+   scrolls, and old frames of the file list stay behind as faded copies. */
+body.is-translucent:is(.theme-light, .theme-dark) {
+  --menu-backdrop-filter: none;
+  --prompt-backdrop-filter: none;
+  --suggestion-backdrop-filter: none;
+}
+
+body.is-translucent *,
+body.is-translucent *::before,
+body.is-translucent *::after {
+  backdrop-filter: none !important;
+}
+
 /* Solid sidebar: no glass even when the window is translucent */
 body.zg-sidebar-solid.is-translucent:not(.is-fullscreen) .app-container,
 body.zg-sidebar-solid.is-translucent:not(.is-fullscreen) .titlebar {

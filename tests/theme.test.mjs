@@ -126,3 +126,9 @@ test('manifest and package agree on the version', () => {
   assert.equal(manifest.version, pkg.version);
   assert.equal(manifest.name, 'Z-Glass');
 });
+
+test('a translucent window turns every backdrop filter off', () => {
+  // Any backdrop-filter in a transparent macOS window leaves stale frames of
+  // the scrolling sidebar behind, so the theme must switch them all off.
+  assert.match(cssWithoutComments, /body\.is-translucent \*,[^{]*\{\s*backdrop-filter: none !important;/);
+});
