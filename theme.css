@@ -2383,10 +2383,6 @@ body:not(.is-mobile):not(.zg-palette-standard) .prompt {
   box-shadow: var(--zg-glass-edge), 0 24px 70px rgba(0, 0, 0, .25);
 }
 
-body:not(.is-mobile):not(.zg-palette-standard) .modal-container:has(.prompt) .modal-bg {
-  background-color: transparent;
-}
-
 body:not(.is-mobile):not(.zg-palette-standard) input.prompt-input {
   height: 52px;
   font-size: 21px;
