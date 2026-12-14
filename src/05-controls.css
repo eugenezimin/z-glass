@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Controls: buttons, fields, pop-up menus, switches, checkboxes, sliders and
+   scrollbars.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Push buttons. macOS 27 keeps capsules with thin gray strokes and much
+   lighter drop shadows than before.
+   -------------------------------------------------------------------------- */
+body button:not(.clickable-icon) {
+  height: var(--zg-control-height);
+  padding-inline: 14px;
+  font-size: var(--zg-ui-size);
+  font-weight: 500;
+  box-shadow: var(--zg-control-shadow);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+body button:not(.clickable-icon):active {
+  transform: scale(.98);
+}
+
+body button.mod-cta:not(.clickable-icon) {
+  background-color: var(--zg-accent);
+  color: #ffffff;
+  box-shadow:
+    inset 0 .5px 0 rgba(255, 255, 255, .28),
+    0 0 0 .5px color-mix(in srgb, var(--zg-accent) 70%, black),
+    0 1px 2px rgba(0, 0, 0, .14);
+}
+
+body button.mod-cta:not(.clickable-icon):hover {
+  background-color: var(--zg-accent-hover);
+}
+
+body button.mod-warning:not(.clickable-icon) {
+  background-color: var(--zg-red);
+  color: #ffffff;
+}
+
+body.zg-buttons-rounded:is(.theme-light, .theme-dark) {
+  --button-radius: calc(var(--zg-radius-window) * .35);
+}
+
+/* Focus rings follow macOS: a soft accent halo outside the control */
+body button:not(.clickable-icon):focus-visible,
+body .clickable-icon:focus-visible,
+body select:focus-visible,
+body .dropdown:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--zg-focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   Text fields and search fields
+   -------------------------------------------------------------------------- */
+body input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="url"], [type="date"], [type="datetime-local"]),
+body textarea {
+  border: none;
+  box-shadow: var(--zg-control-shadow);
+  background-color: var(--zg-control-bg);
+  transition: box-shadow 120ms ease;
+}
+
+body.theme-dark input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="url"], [type="date"], [type="datetime-local"]),
+body.theme-dark textarea {
+  background-color: rgba(255, 255, 255, .07);
+}
+
+body input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="url"], [type="date"], [type="datetime-local"]):focus,
+body textarea:focus {
+  box-shadow: 0 0 0 1px var(--zg-accent), 0 0 0 4px var(--zg-focus-ring);
+}
+
+/* Inline editors such as the inline title and property fields keep Obsidian's
+   own look, without the field bezel. */
+body .metadata-container input,
+body .metadata-container input:focus,
+body .inline-title,
+body .inline-title:focus,
+body input.prompt-input,
+body input.prompt-input:focus,
+body .tree-item-inner input,
+body .tree-item-inner input:focus,
+body .cm-editor input,
+body .cm-editor input:focus {
+  box-shadow: none;
+}
+
+body input.prompt-input,
+body input.prompt-input:focus {
+  background-color: transparent;
+}
+
+body .search-input-container input {
+  border-radius: 999px;
+}
+
+body .search-input-container::before {
+  color: var(--zg-text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   Pop-up buttons (dropdowns)
+   -------------------------------------------------------------------------- */
+body .dropdown,
+body select {
+  height: var(--zg-control-height);
+  border: none;
+  border-radius: calc(var(--zg-radius-window) * .35);
+  box-shadow: var(--zg-control-shadow);
+  font-size: var(--zg-ui-size);
+}
+
+/* --------------------------------------------------------------------------
+   Switches and checkboxes
+   -------------------------------------------------------------------------- */
+body .checkbox-container {
+  box-shadow: inset 0 0 0 .5px var(--zg-separator-strong);
+}
+
+body .checkbox-container.is-enabled {
+  background-color: var(--zg-accent);
+  box-shadow: none;
+}
+
+body.zg-toggle-green .checkbox-container.is-enabled {
+  background-color: var(--zg-green);
+}
+
+body .checkbox-container::after {
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .22);
+}
+
+body input[type="checkbox"] {
+  border-width: 1.25px;
+}
+
+body input[type="checkbox"]:checked {
+  background-color: var(--zg-accent);
+  border-color: var(--zg-accent);
+}
+
+body.zg-checkbox-circle:is(.theme-light, .theme-dark) {
+  --checkbox-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   Icon buttons
+   -------------------------------------------------------------------------- */
+body .clickable-icon {
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+body .clickable-icon.is-active {
+  color: var(--zg-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars: thin overlay thumbs that only show their shape on hover
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) {
+  --scrollbar-width: 11px;
+  --scrollbar-height: 11px;
+  --scrollbar-border-width: 3px;
+}
+
+body:not(.is-mobile) ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+}
