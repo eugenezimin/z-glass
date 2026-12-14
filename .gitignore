@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+vault-test/.obsidian/workspace.json
+vault-test/.obsidian/plugins/
+vault-test/.obsidian/themes/
