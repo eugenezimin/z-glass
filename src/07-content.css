@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Note content: typography, links, tags, quotes, callouts, tables, tasks,
+   images and embeds.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+body .markdown-rendered,
+body .markdown-source-view.mod-cm6 .cm-content {
+  font-feature-settings: "kern" 1;
+}
+
+body .inline-title {
+  letter-spacing: var(--h1-letter-spacing);
+}
+
+body.zg-inline-title-small .inline-title {
+  --inline-title-size: var(--h2-size);
+}
+
+/* Links read as accent text and underline on hover */
+body .markdown-rendered a:hover,
+body .cm-s-obsidian .cm-hmd-internal-link:hover,
+body .cm-s-obsidian .cm-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+body.zg-links-underlined:is(.theme-light, .theme-dark) {
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-decoration-thickness: 1px;
+}
+
+/* Highlights look like a marker stroke, as in Notes */
+body .markdown-rendered mark,
+body .cm-s-obsidian span.cm-highlight {
+  border-radius: 3px;
+  padding-inline: 1px;
+  color: inherit;
+}
+
+/* Horizontal rules are hairlines */
+body .markdown-rendered hr {
+  border-top-width: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Tags: capsules tinted with the accent
+   -------------------------------------------------------------------------- */
+body.zg-tags-outline:is(.theme-light, .theme-dark) {
+  --tag-background: transparent;
+  --tag-background-hover: var(--zg-fill);
+  --tag-border-width: 1px;
+  --tag-border-color: color-mix(in srgb, var(--zg-accent) 45%, transparent);
+  --tag-border-color-hover: var(--zg-accent);
+}
+
+body.zg-tags-plain:is(.theme-light, .theme-dark) {
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-padding-x: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Blockquotes
+   -------------------------------------------------------------------------- */
+body .markdown-rendered blockquote {
+  border-radius: 2px;
+}
+
+body.zg-quote-accent:is(.theme-light, .theme-dark) {
+  --blockquote-border-color: var(--zg-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Callouts: soft tinted cards with a colored glyph and no rule
+   -------------------------------------------------------------------------- */
+body .callout {
+  border: none;
+  background-color: color-mix(in srgb, var(--callout-color) 10%, transparent);
+  mix-blend-mode: normal;
+}
+
+body.theme-dark .callout {
+  background-color: color-mix(in srgb, var(--callout-color) 16%, transparent);
+}
+
+body .callout-title {
+  gap: 8px;
+}
+
+body .callout-title-inner {
+  color: var(--zg-text);
+}
+
+body .callout-content {
+  color: var(--zg-text);
+}
+
+body.zg-callout-bordered .callout {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--callout-color) 45%, transparent);
+}
+
+body.zg-callout-card .callout {
+  background-color: var(--zg-bg-content-alt);
+  box-shadow: 0 0 0 .5px var(--zg-separator), 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+body.zg-callout-card .callout-title-inner {
+  color: var(--callout-color);
+}
+
+/* --------------------------------------------------------------------------
+   Tables: a rounded card with hairline rules, in reading view and in the
+   live preview table widget.
+   -------------------------------------------------------------------------- */
+body .markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: calc(var(--zg-radius-window) * .5);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 1px var(--zg-separator);
+  overflow: hidden;
+}
+
+body .markdown-rendered :is(th, td) {
+  border: none;
+  border-bottom: 1px solid var(--zg-separator);
+  padding: 7px 12px;
+}
+
+body .markdown-rendered :is(th, td):not(:last-child) {
+  border-inline-end: 1px solid var(--zg-separator);
+}
+
+body .markdown-rendered tbody tr:last-child td {
+  border-bottom: none;
+}
+
+body .markdown-rendered thead th {
+  background-color: var(--table-header-background);
+  text-align: start;
+}
+
+body.zg-table-striped .markdown-rendered tbody tr:nth-child(even) td,
+body.zg-table-striped .cm-table-widget tbody tr:nth-child(even) td {
+  background-color: var(--zg-bg-content-alt);
+}
+
+/* --------------------------------------------------------------------------
+   Tasks
+   -------------------------------------------------------------------------- */
+body .markdown-rendered .task-list-item-checkbox,
+body .cm-s-obsidian .task-list-item-checkbox {
+  border-width: 1.25px;
+}
+
+body.zg-tasks-done-plain:is(.theme-light, .theme-dark) {
+  --checklist-done-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Images and embeds
+   -------------------------------------------------------------------------- */
+body .markdown-rendered img:not([width]),
+body .markdown-source-view img:not([width]) {
+  border-radius: var(--image-radius);
+}
+
+body .markdown-embed {
+  border-radius: 0 calc(var(--zg-radius-window) * .3) calc(var(--zg-radius-window) * .3) 0;
+}
+
+/* --------------------------------------------------------------------------
+   Properties
+   -------------------------------------------------------------------------- */
+body .metadata-properties-heading {
+  font-weight: 600;
+}
+
+body .metadata-property:hover {
+  border-radius: calc(var(--zg-radius-window) * .35);
+}
+
+/* Footnotes */
+body .markdown-rendered .footnotes {
+  color: var(--zg-text-secondary);
+  font-size: .92em;
+}
