@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Workspace: sidebars, ribbon, tab bar, view header and status bar.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Sidebars. macOS 27 runs the sidebar edge to edge as one glass surface, so
+   the ribbon, the sidebar tab bar and the vault switcher share its color.
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .workspace-ribbon.mod-primary,
+body:not(.is-mobile) .workspace-split.mod-sidedock,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container,
+body:not(.is-mobile) .mod-sidedock .workspace-tabs .workspace-leaf,
+body:not(.is-mobile) .mod-sidedock .view-header,
+body:not(.is-mobile) .mod-sidedock .nav-header,
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: var(--zg-bg-sidebar);
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary {
+  border-inline-end: none;
+}
+
+/* The ribbon's corner above its icons, where the window buttons sit */
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  border-bottom: none;
+  background-color: var(--zg-bg-sidebar);
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  background-color: var(--zg-bg-content);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container {
+  border-bottom: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  border-top: none;
+}
+
+/* With Obsidian's "Translucent window" on, let the desktop show through the
+   sidebars only. The note itself stays opaque, as content does in macOS. */
+body.is-translucent:not(.is-fullscreen) .app-container,
+body.is-translucent:not(.is-fullscreen) .titlebar {
+  background-color: var(--workspace-background-translucent);
+}
+
+body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root,
+body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tabs,
+body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tab-header-container,
+body.is-translucent:not(.is-fullscreen):not(.zg-translucent-all) .workspace-split.mod-root .workspace-tabs .workspace-leaf {
+  background-color: var(--zg-bg-content) !important;
+}
+
+body.is-translucent:not(.is-fullscreen) .workspace-split.mod-sidedock .workspace-leaf,
+body.is-translucent:not(.is-fullscreen) .mod-sidedock .view-header,
+body.is-translucent:not(.is-fullscreen) .mod-sidedock .nav-header,
+body.is-translucent:not(.is-fullscreen) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  background-color: transparent;
+}
+
+/* Solid sidebar: no glass even when the window is translucent */
+body.zg-sidebar-solid.is-translucent:not(.is-fullscreen) .app-container,
+body.zg-sidebar-solid.is-translucent:not(.is-fullscreen) .titlebar {
+  background-color: var(--zg-bg-sidebar);
+}
+
+/* Floating sidebar, the macOS 26 look: an inset glass panel with its own
+   rounded corners, concentric with the window corner. */
+body.zg-sidebar-floating:not(.is-mobile) .workspace {
+  background-color: var(--zg-bg-content);
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-ribbon.mod-primary {
+  background-color: var(--zg-bg-content);
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-split.mod-sidedock:not(.is-sidedock-collapsed) {
+  margin: 8px;
+  height: calc(100% - 16px);
+  border-radius: calc(var(--zg-radius-window) - 4px);
+  corner-shape: var(--corner-shape);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--zg-bg-sidebar) var(--zg-glass-tint), transparent);
+  box-shadow: var(--zg-glass-edge), 0 6px 20px rgba(0, 0, 0, .08);
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-split.mod-sidedock:not(.is-sidedock-collapsed) :is(
+  .workspace-tab-header-container, .workspace-leaf, .view-header, .nav-header, .workspace-sidedock-vault-profile) {
+  background-color: transparent;
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-split.mod-left-split {
+  margin-inline-end: 0;
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-split.mod-right-split {
+  margin-inline-start: 0;
+}
+
+/* The divider between a sidebar and the note */
+body:not(.is-mobile) .workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+body:not(.is-mobile) .workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  border-color: var(--zg-separator);
+}
+
+body.zg-sidebar-floating:not(.is-mobile) .workspace-split.mod-sidedock > .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Ribbon
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .side-dock-ribbon-action.clickable-icon,
+body:not(.is-mobile) .side-dock-settings .clickable-icon {
+  border-radius: calc(var(--zg-radius-window) * .4);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar tab bar: icon tabs with a tinted capsule for the active one
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner {
+  margin-block: auto;
+  padding-block: 0;
+  gap: 2px;
+  align-items: center;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header {
+  padding: 0;
+  border-radius: 999px;
+  height: calc(var(--zg-control-height) - 2px);
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header::before,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header::after,
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-inner {
+  border-radius: 999px;
+  padding: 0 9px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: var(--zg-fill);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--zg-fill-strong);
+}
+
+body.is-focused:not(.is-mobile) .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--zg-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Main tab bar. The default is a recessed track with raised capsule tabs, as
+   in Safari and Finder on macOS 27. "Classic" keeps Obsidian's own tabs.
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-container {
+  border-bottom: none;
+  align-items: center;
+  --tab-outline-width: 0px;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 3px;
+  gap: 2px;
+  height: var(--zg-control-height);
+  align-items: stretch;
+  background-color: var(--zg-fill);
+  border-radius: 999px;
+  overflow: clip;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header {
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header::before,
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header::after,
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-inner {
+  border-radius: 999px;
+  padding-inline: 12px 4px;
+  transition: background-color 120ms ease;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background-color: var(--zg-fill);
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--zg-tab-active-bg);
+  box-shadow: var(--zg-raised-shadow);
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-inner-title {
+  text-align: center;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-inner-close-button {
+  border-radius: 999px;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-new-tab,
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-tab-list {
+  padding: 0;
+  align-self: center;
+}
+
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile):not(.zg-tabs-classic) .mod-root .workspace-tab-header-tab-list .clickable-icon {
+  border-radius: 999px;
+}
+
+/* Underline tabs: plain text tabs with an accent bar under the active one */
+body.zg-tabs-underline:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  background-color: transparent;
+  padding: 0;
+  height: 100%;
+}
+
+body.zg-tabs-underline:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+  box-shadow: inset 0 -2px 0 var(--zg-accent);
+  border-radius: 0;
+}
+
+body.zg-tabs-underline:not(.is-mobile) .mod-root .workspace-tab-header-container {
+  border-bottom: 1px solid var(--zg-separator);
+}
+
+/* --------------------------------------------------------------------------
+   View header: an opaque toolbar with grouped glass controls
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile) .view-header {
+  padding-inline: 10px;
+  align-items: center;
+}
+
+body:not(.is-mobile) .view-header-title-container {
+  font-weight: 600;
+}
+
+body:not(.is-mobile) .view-header-title,
+body:not(.is-mobile) .view-header-breadcrumb {
+  font-size: calc(var(--zg-ui-size) + .5px);
+}
+
+body:not(.is-mobile) .view-header-title-parent {
+  font-weight: 400;
+  color: var(--zg-text-secondary);
+}
+
+/* Back and forward, and the view actions, sit in glass capsules */
+body:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body:not(.is-mobile) .mod-root .view-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 2px;
+  height: var(--zg-control-height);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  box-shadow: var(--zg-glass-edge), 0 1px 4px rgba(0, 0, 0, .06);
+}
+
+body.theme-dark:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body.theme-dark:not(.is-mobile) .mod-root .view-actions {
+  background-color: var(--zg-fill-strong);
+}
+
+body:not(.is-mobile) .mod-root .view-header-nav-buttons .clickable-icon,
+body:not(.is-mobile) .mod-root .view-actions .clickable-icon {
+  border-radius: 999px;
+  height: calc(var(--zg-control-height) - 4px);
+  min-width: calc(var(--zg-control-height) - 2px);
+  justify-content: center;
+}
+
+body.zg-toolbar-flat:not(.is-mobile) .mod-root .view-header-nav-buttons,
+body.zg-toolbar-flat:not(.is-mobile) .mod-root .view-actions {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Scroll edge: notes fade softly under the toolbar */
+body:not(.is-mobile):not(.zg-scroll-edge-none) .mod-root .view-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--zg-bg-content), color-mix(in srgb, var(--zg-bg-content) 0%, transparent));
+}
+
+body.zg-scroll-edge-line:not(.is-mobile) .mod-root .view-header::after {
+  height: 1px;
+  background: var(--zg-separator);
+}
+
+/* --------------------------------------------------------------------------
+   Status bar: a floating glass capsule
+   -------------------------------------------------------------------------- */
+body:not(.is-mobile):not(.zg-status-classic) .status-bar {
+  bottom: 8px;
+  inset-inline-end: 8px;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--zg-glass-base) var(--zg-glass-tint), transparent);
+  backdrop-filter: blur(var(--zg-glass-blur)) saturate(var(--zg-glass-saturation));
+  box-shadow: var(--zg-glass-edge), 0 4px 14px rgba(0, 0, 0, .1);
+}
+
+body:not(.is-mobile):not(.zg-status-classic) .status-bar-item.mod-clickable {
+  border-radius: 999px;
+}
+
+body.zg-hide-status-bar:not(.is-mobile) .status-bar {
+  display: none;
+}
