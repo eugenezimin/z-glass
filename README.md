@@ -14,7 +14,7 @@ The command palette and the quick switcher open as Spotlight, a large glass sear
 
 Colors come from Apple's system palette in both appearances, so callouts, the graph view and highlights use the same red, orange, mint and blue as the rest of the Mac. The accent is macOS blue unless you choose another one of the macOS accents, Obsidian's own accent setting or any color of your own.
 
-With Settings → Appearance → Translucent window turned on, the desktop shows through the sidebars only, while the note itself stays opaque, which is how macOS treats content.
+With Settings → Appearance → Translucent window turned on, the desktop shows through the sidebars only, while the note itself stays opaque, which is how macOS treats content. In a translucent window the menus, popovers and status bar give up their blur and carry a denser tint instead, because Chromium stops repainting a see-through sidebar cleanly as it scrolls once anything on the page is blurred.
 
 ## Syntax highlighting
 
