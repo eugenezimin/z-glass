@@ -124,6 +124,20 @@ settings:
         label: Obsidian classic
         value: zg-tabs-classic
   -
+    id: zg-tab-close
+    title: Tab close button
+    description: "Which side of a tab shows its close button. macOS puts it on the left."
+    type: class-select
+    allowEmpty: false
+    default: zg-tab-close-left
+    options:
+      -
+        label: Left, as in Safari
+        value: zg-tab-close-left
+      -
+        label: Right, as in Obsidian
+        value: zg-tab-close-right
+  -
     id: zg-toolbar-flat
     title: Flat toolbar buttons
     description: "Drop the glass capsules around the back, forward and view buttons."
