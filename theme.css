@@ -1692,6 +1692,16 @@ border-radius: 0;
 body.zg-tabs-underline:not(.is-mobile) .mod-root .workspace-tab-header-container {
 border-bottom: 1px solid var(--zg-separator);
 }
+body:not(.is-mobile):not(.zg-tab-close-right) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-close-button {
+order: -1;
+inset-inline: 0 auto;
+}
+body:not(.is-mobile):not(.zg-tab-close-right) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+padding-inline: 3px 6px;
+}
+body:not(.is-mobile):not(.zg-tab-close-right):not(.zg-tabs-classic) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+padding-inline: 4px 12px;
+}
 body:not(.is-mobile) .view-header {
 padding-inline: 10px;
 align-items: center;
