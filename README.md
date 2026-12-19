@@ -10,7 +10,7 @@ Z-Glass is an Obsidian theme that makes the app look and feel like a native macO
 
 ## What it looks like
 
-Corners follow the macOS geometry. Every radius in the theme is a share of a single window radius, 20 pixels by default as in macOS 27, so nested shapes stay concentric when you change it, and Obsidian's squircle corner shape keeps the curves as smooth as Apple's. Selection behaves as it does in Finder, where the selected note is tinted with the accent and set in semibold while the folder glyphs take the accent color, and both fall back to gray the moment Obsidian moves to the background.
+Corners follow the macOS geometry. Every radius in the theme is a share of a single window radius, 20 pixels by default as in macOS 27, so nested shapes stay concentric when you change it, and Obsidian's squircle corner shape keeps the curves as smooth as Apple's. Selection behaves as it does in Finder, where the selected note is tinted with the accent and set in semibold while the folder glyphs take the accent color, and both fall back to gray the moment Obsidian moves to the background. When a plugin such as Iconize or Iconic gives a folder or a note an icon of its own, that icon takes the place of the theme's glyph instead of sitting beside it.
 
 The command palette and the quick switcher open as Spotlight, a large glass search field with the results underneath, and highlighted results, menu items and the selected page in Settings are filled with the accent and lettered in white. Buttons are capsules with the thin strokes and light shadows of macOS 27, text fields get the soft accent focus ring of AppKit, and the status bar floats in the corner as a small glass capsule.
 
