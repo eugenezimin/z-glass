@@ -1870,6 +1870,9 @@ mask-image: var(--zg-icon-pdf);
 body.is-focused:not(.zg-nav-icons-mono) .nav-file-title.is-active .nav-file-title-content::before {
 background-color: var(--zg-accent);
 }
+body:not(.zg-nav-icons-hidden) :is(.iconize-icon, .iconic-icon) + :is(.nav-folder-title-content, .nav-file-title-content)::before {
+display: none;
+}
 body .nav-file-title-content[contenteditable="true"]::before,
 body .nav-folder-title-content[contenteditable="true"]::before {
 display: none;
