@@ -6,8 +6,14 @@
 /* --------------------------------------------------------------------------
    Push buttons. macOS 27 keeps capsules with thin gray strokes and much
    lighter drop shadows than before.
+
+   The base, pressed and focus rules wrap the button in :where(), which keeps
+   their specificity at the level of Obsidian's own `button` rule. Plugins
+   style their buttons with class selectors such as `button.plugin-action`,
+   written to beat that default; a stronger theme selector would override
+   them and squeeze icon buttons and multi-line rows into 28px capsules.
    -------------------------------------------------------------------------- */
-body button:not(.clickable-icon) {
+body :where(button:not(.clickable-icon)) {
   height: var(--zg-control-height);
   padding-inline: 14px;
   font-size: var(--zg-ui-size);
@@ -16,7 +22,7 @@ body button:not(.clickable-icon) {
   transition: background-color 120ms ease, transform 120ms ease;
 }
 
-body button:not(.clickable-icon):active {
+body :where(button:not(.clickable-icon):active) {
   transform: scale(.98);
 }
 
@@ -43,7 +49,7 @@ body.zg-buttons-rounded:is(.theme-light, .theme-dark) {
 }
 
 /* Focus rings follow macOS: a soft accent halo outside the control */
-body button:not(.clickable-icon):focus-visible,
+body :where(button:not(.clickable-icon):focus-visible),
 body .clickable-icon:focus-visible,
 body select:focus-visible,
 body .dropdown:focus-visible {

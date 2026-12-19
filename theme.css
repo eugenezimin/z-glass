@@ -1920,7 +1920,7 @@ border-radius: 3px;
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
 border-radius: 999px;
 }
-body button:not(.clickable-icon) {
+body :where(button:not(.clickable-icon)) {
 height: var(--zg-control-height);
 padding-inline: 14px;
 font-size: var(--zg-ui-size);
@@ -1928,7 +1928,7 @@ font-weight: 500;
 box-shadow: var(--zg-control-shadow);
 transition: background-color 120ms ease, transform 120ms ease;
 }
-body button:not(.clickable-icon):active {
+body :where(button:not(.clickable-icon):active) {
 transform: scale(.98);
 }
 body button.mod-cta:not(.clickable-icon) {
@@ -1949,7 +1949,7 @@ color: #ffffff;
 body.zg-buttons-rounded:is(.theme-light, .theme-dark) {
 --button-radius: calc(var(--zg-radius-window) * .35);
 }
-body button:not(.clickable-icon):focus-visible,
+body :where(button:not(.clickable-icon):focus-visible),
 body .clickable-icon:focus-visible,
 body select:focus-visible,
 body .dropdown:focus-visible {
